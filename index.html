@@ -3,71 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EMID · Molecular identification from EM images</title>
-  <link rel="stylesheet" href="css/emid.css?v=2">
+  <title>ProteinClassification 3D · Application (demo)</title>
+  <link rel="stylesheet" href="css/style.css?v=demo2">
 </head>
 <body>
-  <div class="page">
-    <header class="top">
-      <div class="logo">EMID<span>.ai</span></div>
-      <nav><a href="#" data-modal="about">About</a><a href="#" data-modal="help">Help</a><a href="#" data-modal="signin">Sign in</a></nav>
-    </header>
+  <header class="topbar">
+    <div class="brand">🧬 ProteinClassification&nbsp;3D <span>Application</span></div>
+    <div class="demo-badge" title="Prototype for feedback: predictions are pre-computed demo data, not a live model.">Prototype · demo data</div>
+  </header>
 
-    <section class="hero">
-      <h1>EMID</h1>
-      <div class="sub">Molecular identification from EM images</div>
-      <div class="powered">Powered by MSAT · Molecular Structure-Aware Transformer</div>
-    </section>
-
-    <section id="drop" class="drop">
-      <svg class="cloud" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"
-        stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l-4-4-4 4"/><path d="M12 12v9"/>
-        <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
-      <div class="drop-title">Drag and drop your cryo-EM images here</div>
-      <div class="drop-sub">Upload one or multiple 2D class averages</div>
-      <button id="browse" class="pill">Browse files</button>
-      <input id="file" type="file" multiple hidden accept=".png,.jpg,.jpeg,.tif,.tiff,.mrc,.mrcs,image/*">
-      <div class="drop-sub">Proposed formats: PNG, TIFF, JPG, MRC, MRCS</div>
-      <button id="example" class="link">Try an example</button>
-    </section>
-
-    <section id="uploads" class="uploads" hidden>
-      <div class="uploads-head"><span id="up-count"></span>
-        <span><button id="up-all" class="link small">Select all</button> · <button id="up-clear" class="link small">Remove all</button></span></div>
-      <div id="thumbs" class="thumbs"></div>
-      <div class="hint">Click an image to include / exclude it from the search.</div>
-    </section>
-
-    <details class="adv" open>
-      <summary><span class="adv-ic">⚙</span> Advanced search <span class="chev">⌃</span></summary>
-      <div class="adv-body">
-        <label class="lab">Search model</label>
-        <select id="model">
-          <option value="msat" selected>MSAT — Recommended</option>
-          <option value="msat-66k">MSAT · 66K references</option>
-        </select>
-        <label class="lab">Search strategy</label>
-        <label class="radio"><input type="radio" name="strategy" value="combined" checked> Combined evidence — same molecule</label>
-        <label class="radio"><input type="radio" name="strategy" value="independent"> Independent identification — mixed molecules</label>
-        <label class="lab">Number of candidates</label>
-        <select id="topk"><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="20">Top 20</option></select>
-        <div class="note">Recommended parameters are selected automatically.</div>
+  <section id="p0" class="panel active app-page">
+    <div class="app-col">
+      <div class="app-hero">
+        <h1>ProteinClassification 3D</h1>
+        <div class="app-hero-sub">Identify an unknown protein from its 2D class averages</div>
+        <div class="app-hero-note">Every image gets its own Top-k list; the candidates are ranked by <b>how many of the selected images</b>
+          list them. Models: MIX-30K (30,663 protein classes, PDB renders + EMDB map projections).</div>
       </div>
-    </details>
 
-    <button id="search" class="search" disabled>
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      Search EMID</button>
-    <button id="down" class="down" title="Go to results">↓</button>
+      <div id="p0-drop" class="app-drop">
+        <div class="app-drop-ic">⇪</div>
+        <div class="app-drop-title">Drag and drop the 2D class images of one unknown protein here</div>
+        <div class="app-drop-sub">Single images or a whole 2D-classes montage</div>
+        <button id="p0-upload" class="primary" title="Upload 2D class images of one unknown protein. A new upload replaces the previously uploaded images.">＋ Add your images</button>
+        <input id="p0-file" type="file" accept="image/*,.tif,.tiff" multiple hidden>
+        <div class="app-drop-sub">Formats: PNG, JPG, TIFF</div>
+        <button id="p0-example" class="app-linkbtn">Try an example</button>
+      </div>
 
-    <section id="results" class="results" hidden></section>
+      <div class="p5-block app-imgbox">
+        <div class="app-imgbox-head"><div class="p5-block-title">2D class images — click to select (multi)</div>
+          <button id="p0-select-all">Select all images</button></div>
+        <div id="p0-images" class="p5-thumbs"><div class="empty">loading…</div></div>
+      </div>
 
-    <footer class="foot">Prototype for feedback · results are pre-computed demo data</footer>
-  </div>
+      <details class="app-adv" open>
+        <summary>⚙ Advanced options</summary>
+        <div class="controls app-adv-body">
+          <div class="ctrl-group"><label>Model</label><select id="p0-model"></select></div>
+          <div class="ctrl-group"><label>Trained dataset</label><select id="p0-trained" title="Training set of the model: 30K = 30,663 proteins (default, all models); 66K = 66,522 proteins (only models with a 66K checkpoint)"></select></div>
+          <div class="ctrl-group"><label>Engine</label><select id="p0-engine"></select></div>
+          <div class="ctrl-group"><label>Unknown protein</label><select id="p0-sample"></select></div>
+          <div class="ctrl-group"><label>Candidates</label>
+            <select id="p0-topk"><option value="5">Top-5</option><option value="10" selected>Top-10</option><option value="20">Top-20</option></select>
+          </div>
+          <div class="ctrl-group"><label>Voting</label>
+            <select id="p0-vote" title="How the per-image predictions are combined into the candidate list">
+              <option value="count" selected title="Each image gives 1 vote to every protein in its own Top-k; rank by number of votes, ties broken by summed probability">Top-k appearance vote (default)</option>
+              <option value="median" title="For every protein take the median of its probability over the selected images">Median probability</option>
+              <option value="family" title="Appearance vote, ids with &ge; 30 % sequence identity folded into one slot">Family-grouped vote</option>
+            </select>
+          </div>
+          <div class="ctrl-group"><label>Suspected protein (optional)</label>
+            <input id="p0-suspect" type="text" placeholder="e.g. 8DNO or 8DNS" style="width:190px"
+              title="One PDB id you suspect. Each candidate then shows its % sequence identity to it."></div>
+        </div>
+        <div class="app-adv-note">Recommended settings are selected by default.</div>
+      </details>
 
-  <div id="modal" class="modal" hidden><div class="modal-box"><div id="modal-body"></div><button class="pill" id="modal-close">Close</button></div></div>
-  <div id="busy" class="busy" hidden><div class="busy-box"><div class="spinner"></div><div id="busy-msg"></div></div></div>
+      <div class="app-actions">
+        <button id="p0-run" class="primary app-run">▶ Predict</button>
+        <button id="p0-gif" title="Download the candidate grid of the current prediction as one animated GIF">⤓ Export2GIF</button>
+      </div>
+      <div class="caption app-status" id="p0-status"></div>
+    </div>
 
-  <script type="module" src="js/app.js?v=2"></script>
+    <div class="p5-main" id="p0-results"></div>
+  </section>
+
+  <script type="module" src="js/main.js?v=demo2"></script>
 </body>
 </html>
