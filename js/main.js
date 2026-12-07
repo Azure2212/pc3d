@@ -1,5 +1,5 @@
-import "./demo_api.js?v=demo4";
-import { Part0 } from "./part0.js?v=demo4";
+import "./demo_api.js?v=demo5";
+import { Part0 } from "./part0.js?v=demo5";
 
 const $ = (s) => document.querySelector(s);
 const pick = (value) => { $("#p0-sample").value = value; $("#p0-sample").dispatchEvent(new Event("change")); };
@@ -12,11 +12,18 @@ async function buildCombo() {
   const combos = [];
   o.models.forEach((m) => Object.entries(m.trained || { "30k": m.engines }).forEach(([t, engs]) =>
     ["ours", "hard", "none"].filter((e) => engs.includes(e)).forEach((e) => combos.push([m.name, t, e]))));
-  combos.sort((a, b) => (b.join("|") === REC) - (a.join("|") === REC));
+  // model groups sorted Z -> A (one <optgroup> + a horizontal rule per model), inside a group: 30K then 66K, ours/hard/none
   const sel = $("#p0-combo");
-  combos.forEach(([m, t, e]) => {
-    const key = [m, t, e].join("|");
-    sel.add(new Option(`${m} · ${t.toUpperCase()} trained dataset · ${ENG[e]}${key === REC ? " (Recommended)" : ""}`, key));
+  const models = [...new Set(combos.map((c) => c[0]))].sort((a, b) => b.localeCompare(a));
+  models.forEach((m, gi) => {
+    if (gi) sel.appendChild(document.createElement("hr"));
+    const g = document.createElement("optgroup");
+    g.label = m;
+    combos.filter((c) => c[0] === m).forEach(([, t, e]) => {
+      const key = [m, t, e].join("|");
+      g.appendChild(new Option(`${m} · ${t.toUpperCase()} trained dataset · ${ENG[e]}${key === REC ? " (Recommended)" : ""}`, key));
+    });
+    sel.appendChild(g);
   });
   const set = (id, v) => { $(id).value = v; $(id).dispatchEvent(new Event("change")); };
   sel.addEventListener("change", () => {
