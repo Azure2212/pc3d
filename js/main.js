@@ -1,5 +1,5 @@
-import "./demo_api.js?v=demo5";
-import { Part0 } from "./part0.js?v=demo5";
+import "./demo_api.js?v=demo6";
+import { Part0 } from "./part0.js?v=demo6";
 
 const $ = (s) => document.querySelector(s);
 const pick = (value) => { $("#p0-sample").value = value; $("#p0-sample").dispatchEvent(new Event("change")); };
@@ -12,9 +12,9 @@ async function buildCombo() {
   const combos = [];
   o.models.forEach((m) => Object.entries(m.trained || { "30k": m.engines }).forEach(([t, engs]) =>
     ["ours", "hard", "none"].filter((e) => engs.includes(e)).forEach((e) => combos.push([m.name, t, e]))));
-  // model groups sorted Z -> A (one <optgroup> + a horizontal rule per model), inside a group: 30K then 66K, ours/hard/none
+  // model groups: SwinV2-B (recommended) first, the rest Z -> A (one <optgroup> + a horizontal rule per model), inside a group: 30K then 66K, ours/hard/none
   const sel = $("#p0-combo");
-  const models = [...new Set(combos.map((c) => c[0]))].sort((a, b) => b.localeCompare(a));
+  const models = [...new Set(combos.map((c) => c[0]))].sort((a, b) => (b === "SwinV2-B") - (a === "SwinV2-B") || b.localeCompare(a));   // recommended SwinV2-B first
   models.forEach((m, gi) => {
     if (gi) sel.appendChild(document.createElement("hr"));
     const g = document.createElement("optgroup");
