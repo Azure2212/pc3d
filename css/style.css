@@ -757,3 +757,11 @@ small.warn { color: #fbbf24; font-weight: 600; }
 .app-run { flex: 1; padding: 11px; font-size: 14px; font-weight: 600; }
 .app-status { display: block; text-align: center; margin: 8px 0 14px; }
 #p0-results:empty { display: none; }
+/* advanced options as one stacked form (search model / strategy / candidates) */
+.app-adv-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; }
+.app-lab { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; }
+.app-lab:first-child { margin-top: 0; }
+.app-full { width: 100%; padding: 9px 11px; font-size: 13.5px; }
+.app-radio { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; cursor: pointer; padding: 3px 0; }
+.app-radio input { accent-color: var(--accent); width: 16px; height: 16px; margin: 2px 0 0; }
+.app-radio b { color: var(--accent-dark); }

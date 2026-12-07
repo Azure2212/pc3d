@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProteinClassification 3D · Application (demo)</title>
-  <link rel="stylesheet" href="css/style.css?v=demo3">
+  <link rel="stylesheet" href="css/style.css?v=demo4">
 </head>
 <body>
   <header class="topbar">
@@ -39,26 +39,33 @@
 
       <details class="app-adv" open>
         <summary>⚙ Advanced options</summary>
-        <div class="controls app-adv-body">
-          <div class="ctrl-group"><label>Model</label><select id="p0-model"></select></div>
-          <div class="ctrl-group"><label>Trained dataset</label><select id="p0-trained" title="Training set of the model: 30K = 30,663 proteins (default, all models); 66K = 66,522 proteins (only models with a 66K checkpoint)"></select></div>
-          <div class="ctrl-group"><label>Engine</label><select id="p0-engine"></select></div>
-          <div class="ctrl-group"><label>Unknown protein</label><select id="p0-sample"></select></div>
-          <div class="ctrl-group"><label>Candidates</label>
-            <select id="p0-topk"><option value="5">Top-5</option><option value="10" selected>Top-10</option><option value="20">Top-20</option></select>
+        <div class="app-adv-body p5-block">
+          <label class="app-lab" for="p0-combo">Search model</label>
+          <select id="p0-combo" class="app-full" title="Model · reference set it was trained on · training engine"></select>
+
+          <label class="app-lab">Search strategy</label>
+          <label class="app-radio"><input type="radio" name="p0-strategy" value="count" checked>
+            <span><b>Combined evidence</b> — each image votes for its Top-k; rank by number of images (recommended)</span></label>
+          <label class="app-radio"><input type="radio" name="p0-strategy" value="median">
+            <span><b>Median probability</b> — rank by the median probability over the selected images</span></label>
+          <label class="app-radio"><input type="radio" name="p0-strategy" value="family">
+            <span><b>Family-grouped</b> — one slot per protein family (&ge; 30 % sequence identity)</span></label>
+
+          <label class="app-lab" for="p0-topk">Number of candidates</label>
+          <select id="p0-topk" class="app-full"><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="20">Top 20</option></select>
+
+          <label class="app-lab" for="p0-suspect">Suspected protein (optional)</label>
+          <input id="p0-suspect" type="text" class="app-full" placeholder="e.g. 8DNO or 8DNS"
+            title="One PDB id you suspect. Each candidate then shows its % sequence identity to it.">
+
+          <!-- the original selects stay (hidden): Part0 reads them; the controls above drive them -->
+          <div hidden>
+            <select id="p0-model"></select><select id="p0-trained"></select><select id="p0-engine"></select>
+            <select id="p0-sample"></select>
+            <select id="p0-vote"><option value="count" selected>Top-k appearance vote</option><option value="median">Median probability</option><option value="family">Family-grouped vote</option></select>
           </div>
-          <div class="ctrl-group"><label>Voting</label>
-            <select id="p0-vote" title="How the per-image predictions are combined into the candidate list">
-              <option value="count" selected title="Each image gives 1 vote to every protein in its own Top-k; rank by number of votes, ties broken by summed probability">Top-k appearance vote (default)</option>
-              <option value="median" title="For every protein take the median of its probability over the selected images">Median probability</option>
-              <option value="family" title="Appearance vote, ids with &ge; 30 % sequence identity folded into one slot">Family-grouped vote</option>
-            </select>
-          </div>
-          <div class="ctrl-group"><label>Suspected protein (optional)</label>
-            <input id="p0-suspect" type="text" placeholder="e.g. 8DNO or 8DNS" style="width:190px"
-              title="One PDB id you suspect. Each candidate then shows its % sequence identity to it."></div>
         </div>
-        <div class="app-adv-note">Recommended settings are selected by default.</div>
+        <div class="app-adv-note">Recommended parameters are selected automatically.</div>
       </details>
 
       <div class="app-actions">
@@ -71,6 +78,6 @@
     <div class="p5-main" id="p0-results"></div>
   </section>
 
-  <script type="module" src="js/main.js?v=demo3"></script>
+  <script type="module" src="js/main.js?v=demo4"></script>
 </body>
 </html>

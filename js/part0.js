@@ -82,7 +82,7 @@ async function init() {
   $("#p0-run").addEventListener("click", run);
   $("#p0-gif").addEventListener("click", exportGif);
   $("#p0-suspect")?.addEventListener("change", () => { checkSuspect(); applySuspect(); });   // Enter / leaving the box re-checks, no re-predict
-  ["#p0-model", "#p0-trained", "#p0-engine", "#p0-topk", "#p0-vote"].forEach((s) => $(s).addEventListener("change", status));
+  ["#p0-model", "#p0-trained", "#p0-engine", "#p0-topk", "#p0-vote"].forEach((s) => $(s).addEventListener("change", () => status()));
   ["#p0-model", "#p0-trained", "#p0-engine"].forEach((s) => $(s).addEventListener("change", checkSuspect));
   loadImages();
 }

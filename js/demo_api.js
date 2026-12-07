@@ -1,7 +1,7 @@
 // Static demo backend (GitHub Pages prototype, 2026-12-07): answers the /api/app/* calls of the Application tab
 // from pre-computed files under data/. Uploads stay in the browser (object URLs); every prediction returns the
 // same pre-computed Top-10 (SwinV2-B · 30K · our LS, test protein with 11 images), adapted to the chosen settings.
-import { splitMontage } from "./montage.js?v=demo3";
+import { splitMontage } from "./montage.js?v=demo4";
 const DATA = "data/";
 const cache = {};
 const load = (f) => (cache[f] ??= fetch(DATA + f).then((r) => r.json()));
@@ -30,7 +30,7 @@ async function predict(q) {
   });
   await sleep(900 + 60 * n);                        // feel of a real model call
   return { ...base, model: q.get("model"), engine: q.get("engine"), trained: q.get("trained") || "30k",
-    vote: "count", top_k: k, n_images: n, sample: isUp ? q.get("sample") : base.sample, candidates, per_image };
+    vote: q.get("vote") || "count", top_k: k, n_images: n, sample: isUp ? q.get("sample") : base.sample, candidates, per_image };
 }
 
 async function postUploads(body) {
