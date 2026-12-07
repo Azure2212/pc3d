@@ -1,5 +1,5 @@
-import "./demo_api.js?v=demo2";
-import { Part0 } from "./part0.js?v=demo2";
+import "./demo_api.js?v=demo3";
+import { Part0 } from "./part0.js?v=demo3";
 
 const $ = (s) => document.querySelector(s);
 const pick = (value) => { $("#p0-sample").value = value; $("#p0-sample").dispatchEvent(new Event("change")); };

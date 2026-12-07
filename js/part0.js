@@ -138,7 +138,7 @@ async function onUpload(ev) {
     players.length = 0; lastResult = null;          // drop the prediction of the previous images
     $("#p0-results").innerHTML = "";
     const split = (j.files || []).filter((x) => x.panels > 1).map((x) => `${x.name} → ${x.panels} images`);
-    if (j.replaced) selected.clear();
+    // (loadImages() above already selected every new image; the old selection is gone with the replaced images)
     status(`${j.replaced ? "replaced the previous images with" : "added"} ${j.saved.length} image(s)` + (split.length ? ` (montage split: ${split.join(", ")})` : "") +
       (j.rejected.length ? ` · skipped: ${j.rejected.join("; ")}` : ""));
   } catch (e) {

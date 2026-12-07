@@ -1,6 +1,7 @@
 // Static demo backend (GitHub Pages prototype, 2026-12-07): answers the /api/app/* calls of the Application tab
 // from pre-computed files under data/. Uploads stay in the browser (object URLs); every prediction returns the
 // same pre-computed Top-10 (SwinV2-B · 30K · our LS, test protein with 11 images), adapted to the chosen settings.
+import { splitMontage } from "./montage.js?v=demo3";
 const DATA = "data/";
 const cache = {};
 const load = (f) => (cache[f] ??= fetch(DATA + f).then((r) => r.json()));
@@ -37,18 +38,22 @@ async function postUploads(body) {
   const saved = [], rejected = [], info = [];
   const replaced = uploads.length > 0;
   uploads.forEach((u) => URL.revokeObjectURL(u.url));
-  uploads = [];                                     // a new upload replaces the previous images
+  uploads = []; nextId = 1;                         // a new upload replaces the previous images (names restart at 1.png)
   for (const f of files) {
-    const ok = await new Promise((res) => {
+    const img = await new Promise((res) => {
       const im = new Image(), url = URL.createObjectURL(f);
-      im.onload = () => res(url);
+      im.onload = () => { URL.revokeObjectURL(url); res(im); };
       im.onerror = () => { URL.revokeObjectURL(url); res(null); };
       im.src = url;
     });
-    if (!ok) { rejected.push(`${f.name}: not an image this browser can show`); continue; }
-    const name = `${nextId++}.png`;
-    uploads.push({ name, url: ok });
-    saved.push(name); info.push({ name: f.name, panels: 1 });
+    if (!img) { rejected.push(`${f.name}: not an image this browser can show`); continue; }
+    const panels = await splitMontage(img);         // montage -> single panels, single image -> [itself]
+    panels.forEach((b) => {
+      const name = `${nextId++}.png`;
+      uploads.push({ name, url: URL.createObjectURL(b) });
+      saved.push(name);
+    });
+    info.push({ name: f.name, panels: panels.length });
   }
   return { images: uploads, saved, rejected, files: info, replaced };
 }
