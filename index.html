@@ -1,14 +1,64 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>PC3D - Protein Classification 3D</title>
-<meta http-equiv="refresh" content="0; url=https://pc3d.emid.ai/">
-<link rel="canonical" href="https://pc3d.emid.ai/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProteinClassification 3D · Application (demo)</title>
+  <link rel="stylesheet" href="css/style.css?v=demo1">
 </head>
-<body style="font-family:sans-serif;text-align:center;margin-top:15vh">
-<p>The PC3D website has moved to a permanent address:</p>
-<p><a id="go" href="https://pc3d.emid.ai/">https://pc3d.emid.ai/</a></p>
-<script>location.replace("https://pc3d.emid.ai/" + location.search + location.hash);</script>
+<body>
+  <header class="topbar">
+    <div class="brand">🧬 ProteinClassification&nbsp;3D <span>Application</span></div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="p0">Application</button>
+    </nav>
+    <div class="demo-badge" title="Prototype for feedback: predictions are pre-computed demo data, not a live model.">Prototype · demo data</div>
+  </header>
+
+  <section id="p0" class="panel active">
+    <div class="app-intro">
+      <b>Identify an unknown protein from its 2D class averages.</b>
+      Choose a trained model and training engine, pick the 2D class images of <i>one</i> unknown protein,
+      then press <b>Predict</b>. Every image gets its own Top-k list; the candidates below are ranked by
+      <b>how many of the selected images</b> list them (ties broken by summed probability).
+      Models: MIX-30K (30,663 protein classes, PDB renders + EMDB map projections), all trained with LowpassAug.
+    </div>
+    <div class="controls">
+      <div class="ctrl-group"><label>Model</label><select id="p0-model"></select></div>
+      <div class="ctrl-group"><label>Trained dataset</label><select id="p0-trained" title="Training set of the model: 30K = 30,663 proteins (default, all models); 66K = 66,522 proteins (only models with a 66K checkpoint)"></select></div>
+      <div class="ctrl-group"><label>Engine</label><select id="p0-engine"></select></div>
+      <div class="ctrl-group"><label>Unknown protein</label><select id="p0-sample"></select></div>
+      <div class="ctrl-group"><label>Candidates</label>
+        <select id="p0-topk"><option value="5">Top-5</option><option value="10" selected>Top-10</option><option value="20">Top-20</option></select>
+      </div>
+      <div class="ctrl-group"><label>Voting</label>
+        <select id="p0-vote" title="How the per-image predictions are combined into the candidate list">
+          <option value="count" selected title="Each image gives 1 vote to every protein in its own Top-k; rank by number of votes, ties broken by summed probability">Top-k appearance vote (default)</option>
+          <option value="median" title="For every protein of the model (30K or 66K classes) take the median of its probability over the selected images; the candidates are the ids with the highest median">Median probability</option>
+          <option value="family" title="Appearance vote over each image's Top-30, then ids with &ge; 30 % sequence identity to a better-ranked candidate are folded into its slot, so every candidate is a different protein family (slower: sequence alignments)">Family-grouped vote</option>
+        </select>
+      </div>
+      <div class="ctrl-group"><label>Suspected protein (optional)</label>
+        <input id="p0-suspect" type="text" placeholder="e.g. 8DNO or 8DNS" style="width:190px"
+          title="One PDB id you suspect (an EMDB id such as EMD-27585 also works). Each candidate then shows its % sequence identity to it; if none of the candidates is that id, candidates with identity >= 30 % are outlined in red."></div>
+      <button id="p0-select-all">Select all images</button>
+      <button id="p0-run" class="primary">▶ Predict</button>
+      <button id="p0-gif" title="Download the candidate grid of the current prediction as one animated GIF (PDB render + EMDB projection of every candidate, in sync; uses the current Display / sharpening / EMDB dataset / solvent / speed settings)">⤓ Export2GIF</button>
+      <button id="p0-upload" title="Upload 2D class images of one unknown protein: single images, or a whole 2D-classes montage (it is split into its panels automatically). A new upload replaces the previously uploaded images.">＋ Add your images</button>
+      <input id="p0-file" type="file" accept="image/*,.tif,.tiff" multiple hidden>
+      <div class="caption" id="p0-status"></div>
+    </div>
+    <div class="p5-layout">
+      <div class="p5-block">
+        <div class="p5-block-title">2D class images — click to select (multi)</div>
+        <div id="p0-images" class="p5-thumbs"><div class="empty">loading…</div></div>
+      </div>
+      <div class="p5-main" id="p0-results">
+        <div class="empty">Select image(s), then “Predict”.</div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js?v=demo1"></script>
 </body>
 </html>
