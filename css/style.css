@@ -765,3 +765,7 @@ small.warn { color: #fbbf24; font-weight: 600; }
 .app-radio { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; cursor: pointer; padding: 3px 0; }
 .app-radio input { accent-color: var(--accent); width: 16px; height: 16px; margin: 2px 0 0; }
 .app-radio b { color: var(--accent-dark); }
+/* demo: disabled buttons (Export2GIF before a prediction) + synthetic-result countdown */
+button:disabled, button:disabled:hover { background: #e3e8ef !important; border-color: #d5dde8 !important; color: #9aa8b8 !important; cursor: not-allowed; }
+.app-countdown { font-size: 13px; color: var(--muted); }
+.app-countdown b { color: var(--accent-dark); font-size: 16px; }

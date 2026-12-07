@@ -1,7 +1,7 @@
 // Static demo backend (GitHub Pages prototype, 2026-12-07): answers the /api/app/* calls of the Application tab
 // from pre-computed files under data/. Uploads stay in the browser (object URLs); every prediction returns the
 // same pre-computed Top-10 (SwinV2-B · 30K · our LS, test protein with 11 images), adapted to the chosen settings.
-import { splitMontage } from "./montage.js?v=demo6";
+import { splitMontage } from "./montage.js?v=demo7";
 const DATA = "data/";
 const cache = {};
 const load = (f) => (cache[f] ??= fetch(DATA + f).then((r) => r.json()));
