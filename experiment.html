@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProteinClassification 3D · Experiment</title>
   <link rel="stylesheet" href="css/style.css?v=demo7">
-  <link rel="stylesheet" href="css/experiment.css?v=exp1">
+  <link rel="stylesheet" href="css/experiment.css?v=exp2">
 </head>
 <body>
   <header class="topbar">
@@ -59,7 +59,8 @@
     document.getElementById("ts-sum").textContent =
       `${used.reduce((a, r) => a + r.n, 0)} images of ${used.length} proteins`;
     document.getElementById("ts-legend").innerHTML = legend();
-    document.getElementById("ts-table").innerHTML = `<table class="xt"><thead><tr><th>#</th><th>ID</th><th>Views</th>
+    document.getElementById("ts-table").innerHTML = `<table class="xt ts"><colgroup><col style="width:44px"><col style="width:110px"><col><col style="width:90px"><col style="width:80px"><col style="width:170px"></colgroup>
+      <thead><tr><th>#</th><th>ID</th><th>Views</th>
       <th>Quantity</th><th>isUsing</th><th>Source</th></tr></thead><tbody>
       ${ts.map((r, i) => `<tr class="${srcClass(r.source)}"><td>${i + 1}</td>
         <td><span class="pid">${esc(r.id)}</span>${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}</td>

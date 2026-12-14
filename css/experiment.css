@@ -40,3 +40,5 @@ table.xt .pid { font-family: ui-monospace, Menlo, monospace; font-weight: 600; }
 .vp-none { color: var(--muted); font-size: 12px; }
 a.detail { font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; }
 a.detail:hover { text-decoration: underline; }
+table.xt.ts { table-layout: fixed; }
+table.xt.ts .note { font-size: 11px; }
