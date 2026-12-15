@@ -56,3 +56,7 @@ table.xt.tsT .vp .vp-idx { min-width: 0; font-size: 9.5px; }
 table.xt tr.grp-gap td { background: #9aa3ae; height: 10px; padding: 0; border-left: none; border-right: none; }
 table.xt tr.grp-gap.sub td { height: 6px; }
 table.xt td.grp { background: #f6f9fd; }
+table.xt:not(.tsT) tbody tr:not(.grp-gap) { cursor: pointer; }
+table.xt tbody tr.hm-selected { outline: 2px solid var(--accent); outline-offset: -1px; }
+table.xt tbody tr.hm-selected > td { background: rgba(31,111,229,.14); }
+table.xt.has-selected tbody tr:not(.hm-selected):not(.grp-gap) > td:not(.grp) { opacity: .4; }

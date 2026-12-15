@@ -83,3 +83,13 @@ export const srcClass = (s) => (s === "EMPIAR" ? "src-emp" : "src-su");
 export const legend = () => `<div class="legend"><span><span class="sw" style="background:#e9f7ec"></span>ProfessorSu/William</span>
   <span><span class="sw" style="background:#e8f1fd"></span>EMPIAR</span></div>`;
 export { J, pct, esc };
+
+// click a row to toggle-highlight it (multi-select per table, others dimmed) — same behaviour as the old site's summary heatmaps
+document.addEventListener("click", (e) => {
+  if (e.target.closest("a, button, .vp")) return;
+  const tr = e.target.closest("table.xt:not(.tsT) tbody tr");
+  if (!tr || tr.classList.contains("grp-gap")) return;
+  tr.classList.toggle("hm-selected");
+  const t = tr.closest("table");
+  t.classList.toggle("has-selected", !!t.querySelector("tr.hm-selected"));
+});
