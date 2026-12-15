@@ -46,6 +46,11 @@
     <div id="ts-table">loading…</div>
 
     <h2>3. Label-smoothing strategies' experimental results</h2>
+    <div class="card" style="margin-bottom:10px"><p><b>Setup.</b> Every row is one <b>SwinV2-B</b> model trained from scratch on the
+      <b>MIX library of 30,663 entries</b> (2D projections of PDB atomic models + projections of EMDB density maps), with the final
+      augmentation recipe (#107: zoom in/out, real micrograph grain, background pedestal) plus low-pass augmentation, seed 7.
+      Only the label-smoothing strategy (and its parameters) differs between rows. No experimental image is used for training.
+      Test: each real image on its own (h = 0), original images, Top-10.</p></div>
     <p class="note">* = proposed sequence-informed label smoothing. "Previous" = 232-image benchmark (from each run's own evaluation).
       "Current" = the full current test set; <i>pending</i> = evaluation still running. Bold = best value in the column.
       s0 = identity threshold of the neighbour set, β = power-kernel exponent, T = temperature, ε = smoothing mass.</p>
