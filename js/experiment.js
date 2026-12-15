@@ -53,15 +53,22 @@ export function strategyTable(rows, withLink = true) {
     r[a] ? `<td class="${r[a][b] === best[`${a}.${b}`] ? "best" : ""}">${pct(r[a][b], r[a].n)}</td>`
          : `<td class="pending">pending</td>`;
   const curN = rows.find((r) => r.cur)?.cur.n ?? 478;
+  // rows with the same strategy name are grouped: one merged Strategy cell (rowspan) + a white gap row after each group
+  const groups = [];
+  for (const r of rows) (groups.length && groups.at(-1)[0].name === r.name ? groups.at(-1) : (groups.push([]), groups.at(-1))).push(r);
+  const ncol = withLink ? 10 : 9;
+  const body = groups.map((g, gi) => g.map((r, i) => `<tr><td>${r.no}</td>
+      ${i === 0 ? `<td class="l grp" rowspan="${g.length}"><b>${esc(r.name)}</b><div class="note">${esc(r.desc)}</div></td>` : ""}
+      <td class="l">${esc(r.params) || "—"}</td>${cell(r, "prev", "ex")}${cell(r, "prev", "seq")}<td class="gap"></td>
+      ${cell(r, "cur", "ex")}${cell(r, "cur", "seq")}
+      ${withLink ? `<td><a class="detail" href="experiment_detail.html?s=${r.key}">details →</a></td>` : ""}</tr>`).join("")
+    + (gi < groups.length - 1 ? `<tr class="grp-gap"><td colspan="${ncol}"></td></tr>` : "")).join("");
   return `<table class="xt"><thead>
     <tr><th rowspan="2">#</th><th rowspan="2">Strategy</th><th rowspan="2">Parameters</th>
       <th colspan="2">232 real testing set (previous)</th><th class="gap" rowspan="2"></th>
       <th colspan="2">${curN} real testing set (current)</th>${withLink ? '<th rowspan="2">Experiment details</th>' : ""}</tr>
     <tr><th>exact prediction</th><th>sequence similarity</th><th>exact prediction</th><th>sequence similarity</th></tr></thead><tbody>
-    ${rows.map((r) => `<tr><td>${r.no}</td><td class="l"><b>${esc(r.name)}</b><div class="note">${esc(r.desc)}</div></td>
-      <td class="l">${esc(r.params)}</td>${cell(r, "prev", "ex")}${cell(r, "prev", "seq")}<td class="gap"></td>
-      ${cell(r, "cur", "ex")}${cell(r, "cur", "seq")}
-      ${withLink ? `<td><a class="detail" href="experiment_detail.html?s=${r.key}">details →</a></td>` : ""}</tr>`).join("")}
+    ${body}
     </tbody></table>`;
 }
 
