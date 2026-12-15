@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProteinClassification 3D · Experiment details</title>
   <link rel="stylesheet" href="css/style.css?v=demo7">
-  <link rel="stylesheet" href="css/experiment.css?v=exp7">
+  <link rel="stylesheet" href="css/experiment.css?v=exp8">
 </head>
 <body>
   <header class="topbar">
@@ -22,7 +22,7 @@
   </main>
 
   <script type="module">
-    import { J, pct, player, startPlayers, strategyTable, srcClass, legend, esc } from "./js/experiment.js?v=exp2";
+    import { J, pct, player, startPlayers, strategyTable, srcClass, legend, esc } from "./js/experiment.js?v=exp3";
     const key = new URLSearchParams(location.search).get("s");
     const [ts, st, det] = await Promise.all([J("data/exp/testset.json"), J("data/exp/strategies.json"), J(`data/exp/detail/${key}.json`)]);
     const r = st.find((x) => x.key === key);
