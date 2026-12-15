@@ -50,7 +50,7 @@
         </tbody></table>`;
     }
     const used = ts.filter((p) => p.using);
-    const su = used.filter((p) => p.source !== "EMPIAR");
+    const su = used.filter((p) => p.set === "v3_232");
     const nAll = used.reduce((a, p) => a + p.n, 0), nSu = su.reduce((a, p) => a + p.n, 0);
     document.getElementById("body").innerHTML =
       section(`1. ${nSu} real testing dataset (previous)`, su,

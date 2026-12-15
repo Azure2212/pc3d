@@ -1,7 +1,7 @@
 [
 {
 "id": "TBA",
-"note": "EMPIAR-10096 / EMD-8731, no PDB id",
+"note": "CryoPPP EMPIAR-10096 / EMD-8731, no PDB id",
 "files": [
 "TBA_EMPIAR10096/cryoppp_EMPIAR10096_01.png",
 "TBA_EMPIAR10096/cryoppp_EMPIAR10096_02.png",
@@ -22,11 +22,12 @@
 ],
 "n": 16,
 "using": false,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "TBA",
-"note": "EMPIAR-10184 / EMD-7550, no PDB id",
+"note": "CryoPPP EMPIAR-10184 / EMD-7550, no PDB id",
 "files": [
 "TBA_EMPIAR10184/cryoppp_EMPIAR10184_01.png",
 "TBA_EMPIAR10184/cryoppp_EMPIAR10184_02.png",
@@ -59,7 +60,8 @@
 ],
 "n": 28,
 "using": false,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "7UZM",
@@ -70,7 +72,8 @@
 ],
 "n": 3,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8DNM",
@@ -131,7 +134,8 @@
 ],
 "n": 53,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8DNO",
@@ -165,7 +169,8 @@
 ],
 "n": 26,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8DNP",
@@ -185,7 +190,8 @@
 ],
 "n": 12,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8DNS",
@@ -210,7 +216,8 @@
 ],
 "n": 17,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8DNU",
@@ -230,7 +237,8 @@
 ],
 "n": 12,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8EM2",
@@ -256,7 +264,8 @@
 ],
 "n": 18,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8EMS",
@@ -293,7 +302,8 @@
 ],
 "n": 29,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8EMT",
@@ -312,7 +322,8 @@
 ],
 "n": 11,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8ENE",
@@ -340,7 +351,8 @@
 ],
 "n": 20,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8EOJ",
@@ -364,7 +376,8 @@
 ],
 "n": 16,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "8EOR",
@@ -387,7 +400,8 @@
 ],
 "n": 15,
 "using": true,
-"source": "ProfessorSu/William"
+"source": "ProfessorSu/William",
+"set": "v3_232"
 },
 {
 "id": "3J79",
@@ -399,7 +413,8 @@
 ],
 "n": 4,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "5IRX",
@@ -411,7 +426,8 @@
 ],
 "n": 4,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "5LZA",
@@ -429,7 +445,8 @@
 ],
 "n": 10,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "5VKQ",
@@ -441,7 +458,8 @@
 ],
 "n": 4,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "6KFF",
@@ -451,7 +469,8 @@
 ],
 "n": 2,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "6KFH",
@@ -469,7 +488,8 @@
 ],
 "n": 10,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "6LMT",
@@ -495,27 +515,8 @@
 ],
 "n": 18,
 "using": true,
-"source": "EMPIAR"
-},
-{
-"id": "6M54",
-"files": [
-"6M54/empiar_01.png",
-"6M54/empiar_02.png",
-"6M54/empiar_03.png",
-"6M54/empiar_04.png",
-"6M54/empiar_05.png",
-"6M54/empiar_06.png",
-"6M54/empiar_07.png",
-"6M54/empiar_08.png",
-"6M54/empiar_09.png",
-"6M54/empiar_10.png",
-"6M54/empiar_11.png",
-"6M54/empiar_12.png"
-],
-"n": 12,
-"using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "6MSB",
@@ -529,23 +530,8 @@
 ],
 "n": 6,
 "using": true,
-"source": "EMPIAR"
-},
-{
-"id": "6UKJ",
-"files": [
-"6UKJ/empiar_01.png",
-"6UKJ/empiar_02.png",
-"6UKJ/empiar_03.png",
-"6UKJ/empiar_04.png",
-"6UKJ/empiar_05.png",
-"6UKJ/empiar_06.png",
-"6UKJ/empiar_07.png",
-"6UKJ/empiar_08.png"
-],
-"n": 8,
-"using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "6WVJ",
@@ -557,7 +543,8 @@
 ],
 "n": 4,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "6WXB",
@@ -574,7 +561,8 @@
 ],
 "n": 9,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "6YHS",
@@ -596,7 +584,8 @@
 ],
 "n": 14,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "6YL3",
@@ -625,21 +614,8 @@
 ],
 "n": 21,
 "using": true,
-"source": "EMPIAR"
-},
-{
-"id": "7JKQ",
-"files": [
-"7JKQ/empiar_01.png",
-"7JKQ/empiar_02.png",
-"7JKQ/empiar_03.png",
-"7JKQ/empiar_04.png",
-"7JKQ/empiar_05.png",
-"7JKQ/empiar_06.png"
-],
-"n": 6,
-"using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "7K61",
@@ -668,7 +644,8 @@
 ],
 "n": 21,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "7KNU",
@@ -699,36 +676,8 @@
 ],
 "n": 23,
 "using": true,
-"source": "EMPIAR"
-},
-{
-"id": "7LFT",
-"files": [
-"7LFT/empiar_01.png",
-"7LFT/empiar_02.png",
-"7LFT/empiar_03.png",
-"7LFT/empiar_04.png",
-"7LFT/empiar_05.png",
-"7LFT/empiar_06.png",
-"7LFT/empiar_07.png"
-],
-"n": 7,
-"using": true,
-"source": "EMPIAR"
-},
-{
-"id": "7QEQ",
-"files": [
-"7QEQ/empiar_01.png",
-"7QEQ/empiar_02.png",
-"7QEQ/empiar_03.png",
-"7QEQ/empiar_04.png",
-"7QEQ/empiar_05.png",
-"7QEQ/empiar_06.png"
-],
-"n": 6,
-"using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
 },
 {
 "id": "8DWC",
@@ -747,7 +696,92 @@
 ],
 "n": 11,
 "using": true,
-"source": "EMPIAR"
+"source": "ProfessorSu/William",
+"set": "cryoPPP"
+},
+{
+"id": "6M54",
+"files": [
+"6M54/empiar_01.png",
+"6M54/empiar_02.png",
+"6M54/empiar_03.png",
+"6M54/empiar_04.png",
+"6M54/empiar_05.png",
+"6M54/empiar_06.png",
+"6M54/empiar_07.png",
+"6M54/empiar_08.png",
+"6M54/empiar_09.png",
+"6M54/empiar_10.png",
+"6M54/empiar_11.png",
+"6M54/empiar_12.png"
+],
+"n": 12,
+"using": true,
+"source": "EMPIAR",
+"set": "EMPIAR_good"
+},
+{
+"id": "6UKJ",
+"files": [
+"6UKJ/empiar_01.png",
+"6UKJ/empiar_02.png",
+"6UKJ/empiar_03.png",
+"6UKJ/empiar_04.png",
+"6UKJ/empiar_05.png",
+"6UKJ/empiar_06.png",
+"6UKJ/empiar_07.png",
+"6UKJ/empiar_08.png"
+],
+"n": 8,
+"using": true,
+"source": "EMPIAR",
+"set": "EMPIAR_good"
+},
+{
+"id": "7JKQ",
+"files": [
+"7JKQ/empiar_01.png",
+"7JKQ/empiar_02.png",
+"7JKQ/empiar_03.png",
+"7JKQ/empiar_04.png",
+"7JKQ/empiar_05.png",
+"7JKQ/empiar_06.png"
+],
+"n": 6,
+"using": true,
+"source": "EMPIAR",
+"set": "EMPIAR_good"
+},
+{
+"id": "7LFT",
+"files": [
+"7LFT/empiar_01.png",
+"7LFT/empiar_02.png",
+"7LFT/empiar_03.png",
+"7LFT/empiar_04.png",
+"7LFT/empiar_05.png",
+"7LFT/empiar_06.png",
+"7LFT/empiar_07.png"
+],
+"n": 7,
+"using": true,
+"source": "EMPIAR",
+"set": "EMPIAR_good"
+},
+{
+"id": "7QEQ",
+"files": [
+"7QEQ/empiar_01.png",
+"7QEQ/empiar_02.png",
+"7QEQ/empiar_03.png",
+"7QEQ/empiar_04.png",
+"7QEQ/empiar_05.png",
+"7QEQ/empiar_06.png"
+],
+"n": 6,
+"using": true,
+"source": "EMPIAR",
+"set": "EMPIAR_good"
 },
 {
 "id": "9BDF",
@@ -770,7 +804,8 @@
 ],
 "n": 15,
 "using": true,
-"source": "EMPIAR"
+"source": "EMPIAR",
+"set": "EMPIAR_good"
 },
 {
 "id": "9OTO",
@@ -782,7 +817,8 @@
 ],
 "n": 4,
 "using": true,
-"source": "EMPIAR"
+"source": "EMPIAR",
+"set": "EMPIAR_good"
 },
 {
 "id": "9SHK",
@@ -804,7 +840,8 @@
 ],
 "n": 14,
 "using": true,
-"source": "EMPIAR"
+"source": "EMPIAR",
+"set": "EMPIAR_good"
 },
 {
 "id": "9Z7U",
@@ -825,6 +862,7 @@
 ],
 "n": 13,
 "using": true,
-"source": "EMPIAR"
+"source": "EMPIAR",
+"set": "EMPIAR_good"
 }
 ]

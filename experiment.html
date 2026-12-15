@@ -17,7 +17,7 @@
     <h2>1. Introduction</h2>
     <div class="card">
       <p>This page reports the experimental results of MSAT on <b>real cryo-EM 2D class averages</b>. The test images come from
-        Professor Su's laboratory (William) and from public EMPIAR datasets. No experimental image was used for training.
+        Professor Su's laboratory (William), including CryoPPP class averages, and from public EMPIAR datasets. No experimental image was used for training.
         Every number on this page was produced by models that we trained on 2D projections of known structures.</p>
       <p class="note">All models: SwinV2-B, 30,663 classes (PDB renders + EMDB map projections, MIX recipe #107 with LowpassAug), seed 7.
         Only the label-smoothing strategy differs between rows.
@@ -30,15 +30,15 @@
     <div class="card">
       <p>The test images come from two sources:</p>
       <ul>
-        <li><b>ProfessorSu/William</b>: 232 experimental 2D class averages of 12 proteins. This is the benchmark used so far
-          (the "previous" columns in Section 3).</li>
-        <li><b>EMPIAR</b>:
+        <li><b>ProfessorSu/William</b> (sent by Professor Su's laboratory):
           <ul>
-            <li>CryoPPP class-average montages of 17 EMPIAR entries, cut into single 128 × 128 panels (blank panels removed).
+            <li>232 experimental 2D class averages of 12 proteins. This is the benchmark used so far
+              (the "previous" columns in Section 3).</li>
+            <li>CryoPPP 2D class-average montages of 17 EMPIAR entries, cut into single 128 × 128 panels (blank panels removed).
               15 entries have a PDB id (161 images). The 2 entries without a PDB id are listed first as <b>TBA</b> and are not used.</li>
-            <li>Curated 2D class averages of 9 further EMPIAR proteins (85 images). For 9OTO only the 4 best non-redundant views
-              are kept (side, top, tilted and oblique); rotated or flipped copies of the same view were dropped.</li>
           </ul></li>
+        <li><b>EMPIAR</b>: curated 2D class averages of 9 further EMPIAR proteins (85 images). For 9OTO only the 4 best
+          non-redundant views are kept (side, top, tilted and oblique); rotated or flipped copies of the same view were dropped.</li>
       </ul>
       <p>Current test set: <b id="ts-sum">…</b>. Every protein in it is one of the 30,663 training classes.</p>
     </div>
