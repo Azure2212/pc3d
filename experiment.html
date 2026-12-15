@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProteinClassification 3D · Experiment</title>
   <link rel="stylesheet" href="css/style.css?v=demo7">
-  <link rel="stylesheet" href="css/experiment.css?v=exp5">
+  <link rel="stylesheet" href="css/experiment.css?v=exp6">
 </head>
 <body>
   <header class="topbar">
@@ -139,17 +139,17 @@
       `${used.reduce((a, r) => a + r.n, 0)} images of ${used.length} proteins`;
     document.getElementById("ts-legend").innerHTML = legend();
     // transposed: field names down the left, one column per protein, 10 proteins per block
-    const cls = (r) => srcClass(r.source), PER = 10, blocks = [];
+    const cls = (r) => srcClass(r.source), PER = ts.length, blocks = [];   // one row, horizontal scroll
     for (let k = 0; k < ts.length; k += PER) blocks.push(ts.slice(k, k + PER).map((r, j) => ({ ...r, no: k + j + 1 })));
     const line = (label, cells) => `<tr><th class="rh">${label}</th>${cells}</tr>`;
-    document.getElementById("ts-table").innerHTML = blocks.map((B) => `<table class="xt ts tsT"><colgroup><col style="width:84px">${B.map(() => "<col>").join("")}${"<col>".repeat(PER - B.length)}</colgroup><tbody>
+    document.getElementById("ts-table").innerHTML = blocks.map((B) => `<div class="hscroll"><table class="xt ts tsT"><colgroup><col style="width:84px">${B.map(() => '<col style="width:118px">').join("")}</colgroup><tbody>
       ${line("#", B.map((r) => `<td class="${cls(r)}">${r.no}</td>`).join(""))}
       ${line("ID", B.map((r) => `<td class="${cls(r)}"><span class="pid">${esc(r.id)}</span>${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}</td>`).join(""))}
       ${line("Views", B.map((r) => `<td class="${cls(r)}">${player(r.files)}</td>`).join(""))}
       ${line("Quantity", B.map((r) => `<td class="${cls(r)}">${r.n}</td>`).join(""))}
       ${line("isUsing", B.map((r) => `<td class="${cls(r)}">${r.using ? '<span class="use-yes">✓</span>' : '<span class="use-no" title="not used: no PDB id">✕</span>'}</td>`).join(""))}
       ${line("Source", B.map((r) => `<td class="${cls(r)}">${esc(r.source).replace("/", "/<wbr>")}</td>`).join(""))}
-      </tbody></table>`).join("");
+      </tbody></table></div>`).join("");
     document.getElementById("st-table").innerHTML = strategyTable(st);
     startPlayers();
   </script>
