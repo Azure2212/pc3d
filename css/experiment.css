@@ -42,3 +42,13 @@ a.detail { font-weight: 600; color: var(--accent); text-decoration: none; white-
 a.detail:hover { text-decoration: underline; }
 table.xt.ts { table-layout: fixed; }
 table.xt.ts .note { font-size: 11px; }
+table.xt.tsT { margin-bottom: 12px; }
+table.xt.tsT th.rh { background: #e3ecf7; text-align: left; }
+table.xt.tsT td.src-su { background: #e9f7ec; }
+table.xt.tsT td.src-emp { background: #e8f1fd; }
+table.xt.tsT td { padding: 5px 3px; }
+table.xt.tsT .vp img { width: 84px; height: 84px; }
+table.xt.tsT .vp .vp-cap { max-width: 110px; font-size: 9.5px; }
+table.xt.tsT td { overflow: hidden; font-size: 12px; }
+table.xt.tsT .vp .vp-ctl button { padding: 0 4px; font-size: 11px; line-height: 16px; }
+table.xt.tsT .vp .vp-idx { min-width: 0; font-size: 9.5px; }
