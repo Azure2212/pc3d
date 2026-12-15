@@ -47,29 +47,6 @@
  },
  {
   "no": 3,
-  "key": "ourLS01",
-  "name": "Threshold*",
-  "desc": "ε split equally over neighbours with ≥30 % identity",
-  "params": "ε = 0.1",
-  "run": "28102026_train_126_30_MIX_PDBzwpg_MAP107g_p50_30663_ourLS01_lp1230_cmpMA_seed7_swinv2b_OSCnpy",
-  "prev": {
-   "n": 232,
-   "ex": 208,
-   "seq": 222
-  },
-  "cur": {
-   "n": 478,
-   "ex": 277,
-   "seq": 390
-  },
-  "cur232": {
-   "n": 232,
-   "ex": 208,
-   "seq": 222
-  }
- },
- {
-  "no": 4,
   "key": "ourLS01RandNbr",
   "name": "Threshold, random neighbours",
   "desc": "control: same neighbour count, random classes",
@@ -89,6 +66,29 @@
    "n": 232,
    "ex": 190,
    "seq": 217
+  }
+ },
+ {
+  "no": 4,
+  "key": "ourLS01",
+  "name": "Threshold*",
+  "desc": "ε split equally over neighbours with ≥30 % identity",
+  "params": "ε = 0.1",
+  "run": "28102026_train_126_30_MIX_PDBzwpg_MAP107g_p50_30663_ourLS01_lp1230_cmpMA_seed7_swinv2b_OSCnpy",
+  "prev": {
+   "n": 232,
+   "ex": 208,
+   "seq": 222
+  },
+  "cur": {
+   "n": 478,
+   "ex": 277,
+   "seq": 390
+  },
+  "cur232": {
+   "n": 232,
+   "ex": 208,
+   "seq": 222
   }
  },
  {
