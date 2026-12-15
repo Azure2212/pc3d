@@ -8,6 +8,7 @@
 .exp h1 { font-size: 22px; margin: 6px 0 14px; color: var(--accent-dark); }
 .exp h2 { font-size: 18px; margin: 26px 0 10px; color: var(--accent-dark); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .exp h3 { font-size: 15px; margin: 18px 0 8px; }
+.exp h4 { font-size: 20px; font-weight: 700; margin: 26px 0 10px; color: var(--accent-dark); }
 .exp p, .exp li { line-height: 1.55; font-size: 14px; }
 .exp .note { color: var(--muted); font-size: 12.5px; }
 .exp .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); }
