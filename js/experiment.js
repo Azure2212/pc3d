@@ -1,6 +1,6 @@
 // Experiment tab: renders data/exp/{testset,strategies}.json and data/exp/detail/<key>.json (static, no backend).
 const V = "?v=exp1";
-const J = (p) => fetch(p + V).then((r) => (r.ok ? r.json() : null));
+const J = (p) => fetch(p + V, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null));
 const pct = (a, n) => `${a}/${n} <span class="note">(${((100 * a) / n).toFixed(1)}%)</span>`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 

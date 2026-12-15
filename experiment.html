@@ -137,7 +137,7 @@
   </main>
 
   <script type="module">
-    import { J, player, startPlayers, strategyTable, srcClass, legend, esc } from "./js/experiment.js?v=exp4";
+    import { J, player, startPlayers, strategyTable, srcClass, legend, esc } from "./js/experiment.js?v=exp5";
     const [ts, st] = await Promise.all([J("data/exp/testset.json"), J("data/exp/strategies.json")]);
     const used = ts.filter((r) => r.using);
     document.getElementById("ts-sum").textContent =
