@@ -47,29 +47,6 @@
  },
  {
   "no": 3,
-  "key": "hardLS02",
-  "name": "Traditional",
-  "desc": "uniform label smoothing",
-  "params": "ε = 0.2",
-  "run": "12112026_train_126_30_MIX_PDBzwpg_MAP107g_p50_30663_hardLS02_lp1230_cmpMA_seed7_swinv2b_OSCnpy",
-  "prev": {
-   "n": 232,
-   "ex": 208,
-   "seq": 224
-  },
-  "cur": {
-   "n": 478,
-   "ex": 291,
-   "seq": 409
-  },
-  "cur232": {
-   "n": 232,
-   "ex": 208,
-   "seq": 224
-  }
- },
- {
-  "no": 4,
   "key": "ourLS01",
   "name": "Threshold*",
   "desc": "ε split equally over neighbours with ≥30 % identity",
@@ -92,30 +69,7 @@
   }
  },
  {
-  "no": 5,
-  "key": "ourLS02",
-  "name": "Threshold*",
-  "desc": "ε split equally over neighbours with ≥30 % identity",
-  "params": "ε = 0.2",
-  "run": "12112026_train_126_30_MIX_PDBzwpg_MAP107g_p50_30663_ourLS02_lp1230_cmpMA_seed7_swinv2b_OSCnpy",
-  "prev": {
-   "n": 232,
-   "ex": 204,
-   "seq": 224
-  },
-  "cur": {
-   "n": 478,
-   "ex": 276,
-   "seq": 399
-  },
-  "cur232": {
-   "n": 232,
-   "ex": 204,
-   "seq": 224
-  }
- },
- {
-  "no": 6,
+  "no": 4,
   "key": "ourLS01RandNbr",
   "name": "Threshold, random neighbours",
   "desc": "control: same neighbour count, random classes",
@@ -138,7 +92,7 @@
   }
  },
  {
-  "no": 7,
+  "no": 5,
   "key": "softT005LS01M",
   "name": "Soft*",
   "desc": "softmax over sequence identity",
@@ -161,7 +115,7 @@
   }
  },
  {
-  "no": 8,
+  "no": 6,
   "key": "softThrT005LS01",
   "name": "SoftThreshold exponential*",
   "desc": "exp kernel over neighbours ≥ s0",
@@ -184,7 +138,7 @@
   }
  },
  {
-  "no": 9,
+  "no": 7,
   "key": "powS000B05LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -207,7 +161,7 @@
   }
  },
  {
-  "no": 10,
+  "no": 8,
   "key": "powS000B1LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -230,7 +184,7 @@
   }
  },
  {
-  "no": 11,
+  "no": 9,
   "key": "powS000B2LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -253,7 +207,7 @@
   }
  },
  {
-  "no": 12,
+  "no": 10,
   "key": "powS010B05LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -264,11 +218,19 @@
    "ex": 204,
    "seq": 222
   },
-  "cur": null,
-  "cur232": null
+  "cur": {
+   "n": 478,
+   "ex": 274,
+   "seq": 393
+  },
+  "cur232": {
+   "n": 232,
+   "ex": 204,
+   "seq": 222
+  }
  },
  {
-  "no": 13,
+  "no": 11,
   "key": "powS010B1LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -283,7 +245,7 @@
   "cur232": null
  },
  {
-  "no": 14,
+  "no": 12,
   "key": "powS010B2LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -298,7 +260,7 @@
   "cur232": null
  },
  {
-  "no": 15,
+  "no": 13,
   "key": "powS024B1LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -313,7 +275,7 @@
   "cur232": null
  },
  {
-  "no": 16,
+  "no": 14,
   "key": "powS030B05LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -328,7 +290,7 @@
   "cur232": null
  },
  {
-  "no": 17,
+  "no": 15,
   "key": "powS030B1LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -343,7 +305,7 @@
   "cur232": null
  },
  {
-  "no": 18,
+  "no": 16,
   "key": "powS030B15LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -358,7 +320,7 @@
   "cur232": null
  },
  {
-  "no": 19,
+  "no": 17,
   "key": "powS030B2LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
@@ -373,7 +335,7 @@
   "cur232": null
  },
  {
-  "no": 20,
+  "no": 18,
   "key": "powS080B1LS01",
   "name": "SoftThreshold power*",
   "desc": "weights (s − s0)^β over neighbours ≥ s0",
