@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProteinClassification 3D · Experiment</title>
   <link rel="stylesheet" href="css/style.css?v=demo7">
-  <link rel="stylesheet" href="css/experiment.css?v=exp4">
+  <link rel="stylesheet" href="css/experiment.css?v=exp5">
 </head>
 <body>
   <header class="topbar">
@@ -50,6 +50,85 @@
       "Current" = the full current test set; <i>pending</i> = evaluation still running. Bold = best value in the column.
       s0 = identity threshold of the neighbour set, β = power-kernel exponent, T = temperature, ε = smoothing mass.</p>
     <div id="st-table">loading…</div>
+
+    <h2>4. Impact of augmentations</h2>
+    <div class="card">
+      <p>Training images are 2D projections computed from known 3D structures. They look different from experimental cryo-EM
+        class averages: computed projections have a perfectly clean, exactly-zero background and a fixed object size, while
+        experimental class averages sit on a grey background (pedestal), carry structured micrograph noise (grain), and show
+        proteins at many apparent sizes. We added augmentations one at a time to close this gap. Each step below was trained
+        from scratch (SwinV2-B, PDB projections of 5,013 entries, no label smoothing, seed 7) and tested on the 232 real images
+        (Top-10, h = 0).</p>
+      <ul>
+        <li><b>Standard augmentation</b>: crop, flip, rotation, contrast, blur and Gaussian noise. With these alone the model
+          found the exact entry for <b>0 of 232</b> real images: the domain gap is total.</li>
+        <li><b>+ zoom in/out</b>: random scaling in both directions (zoom-in crops the centre, zoom-out pads with background), so
+          recognition does not depend on the pixel size of the input. Exact 4.3 %.</li>
+        <li><b>+ real micrograph noise (grain)</b>: a spatially correlated noise field whose power spectrum comes from the
+          background of real EMPIAR micrographs (390 donor images from 25 proteins, all with &lt; 30 % sequence identity to every
+          test protein; test images never used). Exact 15.1 %.</li>
+        <li><b>+ background pedestal</b>: the zero background of a projection is lifted to a random grey level
+          (10–35 % of the intensity range), as in real class averages; the grain is then added symmetrically around that level.
+          Together with grain this was the largest single jump: exact 55.6 %. Pedestal <i>without</i> grain did almost nothing
+          (0.9 %), so the two only work together.</li>
+        <li><b>+ extended zoom-out</b>: a wider zoom-out range for small proteins. Final recipe: exact 59.5 %, sequence-related 75.9 %.</li>
+      </ul>
+      <p class="note">Tried and not kept: zoom-in only instead of zoom in/out (with pedestal + grain 42.7 %, wide 48.3 %), and
+        an extra blob augmentation on top of the final recipe (50.4 %, dropped).</p>
+    </div>
+    <h3>a · Training augmentation (PDB, 5,013 entries)</h3>
+    <img class="xfig" src="data/exp/fig/fig2a.png?v=1" alt="Fig. 2a augmentation ablation">
+    <table class="xt" style="margin-top:10px"><thead><tr><th>#</th><th>Augmentation (SwinV2-B, PDB 5,013, no LS)</th>
+      <th>exact prediction</th><th>sequence similarity</th><th>kept?</th></tr></thead><tbody>
+      <tr><td>1</td><td class="l">Standard (crop / flip / rotate / contrast / blur / noise)</td><td>0/232 (0.0%)</td><td>3/232 (1.3%)</td><td>base</td></tr>
+      <tr><td>2</td><td class="l">+ zoom in/out</td><td>10/232 (4.3%)</td><td>24/232 (10.3%)</td><td>✓</td></tr>
+      <tr><td>3</td><td class="l">+ zoom in/out + real grain</td><td>35/232 (15.1%)</td><td>67/232 (28.9%)</td><td>✓</td></tr>
+      <tr><td>4</td><td class="l">+ zoom in/out + pedestal (no grain)</td><td>2/232 (0.9%)</td><td>28/232 (12.1%)</td><td>–</td></tr>
+      <tr><td>5</td><td class="l">+ zoom in/out + pedestal + real grain</td><td>129/232 (55.6%)</td><td>165/232 (71.1%)</td><td>✓</td></tr>
+      <tr><td>6</td><td class="l"><b>+ wide zoom in/out + pedestal + real grain (final recipe)</b></td><td class="best">138/232 (59.5%)</td><td class="best">176/232 (75.9%)</td><td>✓</td></tr>
+      <tr><td>7</td><td class="l">zoom-in only + grain</td><td>27/232 (11.6%)</td><td>48/232 (20.7%)</td><td>✗</td></tr>
+      <tr><td>8</td><td class="l">zoom-in only + pedestal</td><td>1/232 (0.4%)</td><td>27/232 (11.6%)</td><td>✗</td></tr>
+      <tr><td>9</td><td class="l">zoom-in only + pedestal + grain</td><td>99/232 (42.7%)</td><td>137/232 (59.1%)</td><td>✗</td></tr>
+      <tr><td>10</td><td class="l">wide zoom-in only + pedestal + grain</td><td>112/232 (48.3%)</td><td>145/232 (62.5%)</td><td>✗</td></tr>
+      <tr><td>11</td><td class="l">final recipe + blob augmentation</td><td>117/232 (50.4%)</td><td>152/232 (65.5%)</td><td>✗ dropped</td></tr>
+    </tbody></table>
+
+    <h3>b · The final recipe on 30,663 entries: label smoothing × 7 architectures</h3>
+    <div class="card"><p>With the final augmentation recipe (plus low-pass augmentation) on the full library of 30,663 entries
+      (PDB projections + EMDB map projections), we trained seven CNN and transformer architectures with each label-smoothing
+      strategy. Without label smoothing the average exact identification is 76.0 %; traditional label smoothing gives 80.3 %;
+      every sequence-informed variant beats traditional label smoothing for every architecture (average 89.0–92.9 %).
+      SwinV2-B with softThreshold_power reaches 221/232 exact (95.3 %) and 224/232 sequence-related (96.6 %).</p>
+      <p class="note">ConvNeXt "traditional" is the recipe-#98 run; all other points use recipe #107. softThreshold_power was run for SwinV2-B only.</p></div>
+    <img class="xfig" style="max-width:620px" src="data/exp/fig/fig2b.png?v=1" alt="Fig. 2b label smoothing x architectures">
+
+    <h2>5. Experiments with different library sizes</h2>
+    <div class="card">
+      <p>The model must pick the right protein among all entries of its reference library, so a larger library means more
+        look-alike candidates. We trained SwinV2-B on libraries of <b>4,885</b>, <b>30,663</b> and <b>66,522</b> entries and
+        tested all of them on the same 232 real images (Top-10 exact, h = 0).</p>
+      <ul>
+        <li>From 4,885 to 30,663 entries (same setting, both without low-pass augmentation), exact identification drops by
+          10.4 points without label smoothing (196 → 172 of 232), 11.6 points with traditional label smoothing (214 → 187), but
+          only 6.0 points with sequence-informed threshold label smoothing (220 → 206).</li>
+        <li>From 30,663 to 66,522 entries, soft sequence-informed label smoothing loses only 3.4 points (92.2 → 88.8 %),
+          against 7.8 points without label smoothing (72.4 → 64.7 %).</li>
+      </ul>
+      <p>Sequence-informed label smoothing keeps MSAT more robust as the number of candidate identities grows.</p>
+      <p class="note">4,885-entry models were trained without low-pass augmentation; 30,663 and 66,522 with it.
+        Not yet available: soft / softThreshold_exp / softThreshold_power at 4,885 (training on OSC, about 7 h left) and
+        softThreshold_exp / power at 66,522 (not run).</p>
+    </div>
+    <h3>c · Library size (SwinV2-B)</h3>
+    <img class="xfig" style="max-width:560px" src="data/exp/fig/fig2c.png?v=1" alt="Fig. 2c library size">
+    <table class="xt" style="margin-top:10px"><thead><tr><th>Library (entries)</th><th>None</th><th>traditional</th>
+      <th>threshold*</th><th>soft*</th><th>softThreshold_exp*</th><th>softThreshold_power*</th></tr></thead><tbody>
+      <tr><td>4,885</td><td>196/232 (84.5%)</td><td>214/232 (92.2%)</td><td>220/232 (94.8%)</td><td class="pending">training</td><td class="pending">training</td><td class="pending">training</td></tr>
+      <tr><td>30,663</td><td>168/232 (72.4%)</td><td>182/232 (78.4%)</td><td>208/232 (89.7%)</td><td>214/232 (92.2%)</td><td>220/232 (94.8%)</td><td>221/232 (95.3%)</td></tr>
+      <tr><td>66,522</td><td>150/232 (64.7%)</td><td>168/232 (72.4%)</td><td>184/232 (79.3%)</td><td>206/232 (88.8%)</td><td class="pending">not run</td><td class="pending">not run</td></tr>
+    </tbody></table>
+    <p class="note">Cells = exact Top-10 on the 232 real images. The chart and the 30,663 / 66,522 rows use the models with low-pass
+      augmentation; the 4,885 → 30,663 drops in the text compare both sizes without it (30,663 without low-pass: None 172, traditional 187, threshold 206).</p>
   </main>
 
   <script type="module">
