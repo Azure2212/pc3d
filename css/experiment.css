@@ -53,6 +53,6 @@ table.xt.tsT td { overflow: hidden; font-size: 12px; }
 table.xt.tsT .vp .vp-ctl button { padding: 0 4px; font-size: 11px; line-height: 16px; }
 table.xt.tsT .vp .vp-idx { min-width: 0; font-size: 9.5px; }
 .exp img.xfig { display: block; width: 100%; max-width: 860px; margin: 8px auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
-table.xt tr.grp-gap td { background: #d9dde3; height: 10px; padding: 0; border-left: none; border-right: none; }
+table.xt tr.grp-gap td { background: #9aa3ae; height: 10px; padding: 0; border-left: none; border-right: none; }
 table.xt tr.grp-gap.sub td { height: 6px; }
 table.xt td.grp { background: #f6f9fd; }

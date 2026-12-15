@@ -57,16 +57,16 @@ export function strategyTable(rows, withLink = true) {
   const groups = [];
   for (const r of rows) (groups.length && groups.at(-1)[0].name === r.name ? groups.at(-1) : (groups.push([]), groups.at(-1))).push(r);
   const ncol = withLink ? 10 : 9;
-  // inside a group, rows with a β are split further by s0 (e.g. power: s0 = 0.00 / 0.10 / ...), with a gap row between sub-groups
-  const sub = (r) => (/β/.test(r.params) ? (r.params.match(/s0 = ([\d.]+)/) || [])[1] : null);
+  // inside a group, a gap row follows every row with β = 2 (end of a β sweep), unless it is the group's last row
+  const brk = (g, i) => i > 0 && /β = 2$/.test(g[i - 1].params);
   const row = (r, first, span) => `<tr><td>${r.no}</td>
       ${first ? `<td class="l grp" rowspan="${span}"><b>${esc(r.name)}</b><div class="note">${esc(r.desc)}</div></td>` : ""}
       <td class="l">${esc(r.params) || "—"}</td>${cell(r, "prev", "ex")}${cell(r, "prev", "seq")}<td class="gap"></td>
       ${cell(r, "cur", "ex")}${cell(r, "cur", "seq")}
       ${withLink ? `<td><a class="detail" href="experiment_detail.html?s=${r.key}">details →</a></td>` : ""}</tr>`;
   const body = groups.map((g, gi) => {
-    const nInner = g.filter((r, i) => i > 0 && sub(r) !== sub(g[i - 1])).length;
-    return g.map((r, i) => (i > 0 && sub(r) !== sub(g[i - 1]) ? `<tr class="grp-gap sub"><td></td><td colspan="${ncol - 2}"></td></tr>` : "")
+    const nInner = g.filter((r, i) => brk(g, i)).length;
+    return g.map((r, i) => (brk(g, i) ? `<tr class="grp-gap sub"><td></td><td colspan="${ncol - 2}"></td></tr>` : "")
       + row(r, i === 0, g.length + nInner)).join("")
       + (gi < groups.length - 1 ? `<tr class="grp-gap"><td colspan="${ncol}"></td></tr>` : "");
   }).join("");

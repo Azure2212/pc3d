@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProteinClassification 3D · Experiment</title>
   <link rel="stylesheet" href="css/style.css?v=demo7">
-  <link rel="stylesheet" href="css/experiment.css?v=exp8">
+  <link rel="stylesheet" href="css/experiment.css?v=exp9">
 </head>
 <body>
   <header class="topbar">
@@ -132,7 +132,7 @@
   </main>
 
   <script type="module">
-    import { J, player, startPlayers, strategyTable, srcClass, legend, esc } from "./js/experiment.js?v=exp3";
+    import { J, player, startPlayers, strategyTable, srcClass, legend, esc } from "./js/experiment.js?v=exp4";
     const [ts, st] = await Promise.all([J("data/exp/testset.json"), J("data/exp/strategies.json")]);
     const used = ts.filter((r) => r.using);
     document.getElementById("ts-sum").textContent =
