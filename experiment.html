@@ -24,6 +24,26 @@
         Metric: one image at a time (no voting, h = 0), original images, Top-10.
         <b>Exact prediction</b>: the correct entry is among the top-10 candidates.
         <b>Sequence similarity</b>: at least one top-10 candidate shares ≥ 30 % sequence identity with the correct protein.</p>
+      <img class="xfig" style="max-width:100%" src="data/exp/fig/fig1_msat.png?v=1" alt="Fig. 1 MSAT framework">
+      <p><b>Explain for each stage:</b></p>
+      <ul>
+        <li><b>a) Data preparation:</b> every reference entry is represented by 2D projections rendered from its EMDB map and from its
+          PDB model (e.g. 8EMS, 8DNM, …, 8EOJ). These synthetic projections are the only training images; no experimental image is used.</li>
+        <li><b>b) The training procedure of MSAT:</b> each projection is augmented before it enters the network; the grain noise is taken
+          from real EMPIAR class averages, so the clean projections look like experimental class averages. The model's prediction then goes to the
+          loss in c), and the loss is optimised to update the model in d).</li>
+        <li><b>c) Our loss contribution ideas:</b> chain sequences of all entries give a pairwise sequence-identity matrix. Entries with
+          ≥ 30 % identity (s<sub>0</sub>) to the true entry y form its neighbour set N(y). The loss keeps 1 − ε on the true entry and spreads ε
+          only over these neighbours, weighted by w<sub>yj</sub> ∝ (s<sub>yj</sub> − s<sub>0</sub>)<sup>β</sup>; unrelated entries (outside the circle)
+          receive nothing: L = −(1 − ε) log p<sub>y</sub> − ε Σ<sub>j∈N(y)</sub> w<sub>yj</sub> log p<sub>j</sub>.</li>
+        <li><b>d) General Transformer Vision model:</b> the input image is split into patches, linearly projected, combined with a class token (*)
+          and position embeddings, passed through L Transformer encoder blocks (Norm → multi-head attention → residual, Norm → MLP → residual),
+          and an MLP head outputs the class probabilities. The models on this page use SwinV2-B as the Transformer backbone.</li>
+        <li><b>e) The map processing workflow of MSAT:</b> the query images (experimental 2D class averages) are cut into single boxes 1, 2, 3, …, K;
+          the trained model from d) predicts a probability distribution for each box; the per-box predictions are combined by voting into one
+          identity (here 8EMS), shown with its EMDB and PDB projections. Boxes 2 (neighbour) and 3 (wrong) are illustrative; in our results all 29
+          8EMS images have 8EMS as Top-1.</li>
+      </ul>
     </div>
 
     <h2>2. Test data</h2>
