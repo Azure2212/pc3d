@@ -127,27 +127,34 @@
     </div>
     <h3>c · Library size (SwinV2-B Only)</h3>
     <h4>1. For Previous 232 Testing Images Dataset</h4>
-    <img class="xfig" src="data/exp/fig/fig2c.png?v=4" alt="Fig. 2c library size, 232 images">
-    <table class="xt" style="margin-top:10px"><thead><tr><th>Library (entries)</th><th>None</th><th>traditional</th>
+    <img class="xfig" src="data/exp/fig/fig2c.png?v=5" alt="Fig. 2c library size, 232 images">
+    <table class="xt" style="margin-top:10px"><thead><tr><th>Library (entries)</th><th>Metric</th><th>None</th><th>traditional</th>
       <th>threshold (ours)</th><th>softThreshold_exp (ours)</th><th>softThreshold_power (ours)</th></tr></thead><tbody>
-      <tr><td>4,885</td><td>196/232 (84.5%)</td><td>214/232 (92.2%)</td><td>220/232 (94.8%)</td><td>212/232 (91.4%)</td><td>218/232 (94.0%)</td></tr>
-      <tr><td>30,663</td><td>168/232 (72.4%)</td><td>182/232 (78.4%)</td><td>208/232 (89.7%)</td><td>220/232 (94.8%)</td><td>221/232 (95.3%)</td></tr>
-      <tr><td>66,522</td><td>150/232 (64.7%)</td><td>168/232 (72.4%)</td><td>184/232 (79.3%)</td><td class="pending">training</td><td class="pending">training</td></tr>
+      <tr><td rowspan="2">4,885</td><td>Exact Top-10</td><td>196/232 (84.5%)</td><td>214/232 (92.2%)</td><td>220/232 (94.8%)</td><td>212/232 (91.4%)</td><td>218/232 (94.0%)</td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td>214/232 (92.2%)</td><td>222/232 (95.7%)</td><td>221/232 (95.3%)</td><td>216/232 (93.1%)</td><td>221/232 (95.3%)</td></tr>
+      <tr><td rowspan="2">30,663</td><td>Exact Top-10</td><td>168/232 (72.4%)</td><td>182/232 (78.4%)</td><td>208/232 (89.7%)</td><td>220/232 (94.8%)</td><td>221/232 (95.3%)</td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td>209/232 (90.1%)</td><td>217/232 (93.5%)</td><td>222/232 (95.7%)</td><td>223/232 (96.1%)</td><td>224/232 (96.6%)</td></tr>
+      <tr><td rowspan="2">66,522</td><td>Exact Top-10</td><td>150/232 (64.7%)</td><td>168/232 (72.4%)</td><td>184/232 (79.3%)</td><td class="pending">training</td><td class="pending">training</td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td>191/232 (82.3%)</td><td>210/232 (90.5%)</td><td>215/232 (92.7%)</td><td class="pending">training</td><td class="pending">training</td></tr>
     </tbody></table>
-    <p class="note">Cells = exact Top-10 on the 232 real images. The chart and the 30,663 / 66,522 rows use the models with low-pass
+    <p class="note">Cells = Top-10 on the 232 real images (h = 0). Exact = the true entry is in the Top-10; Seq. ≥ 30 % = some Top-10 entry
+      shares ≥ 30 % sequence identity with the true entry. Left chart = exact, right chart = Seq. ≥ 30 %. The chart and the 30,663 / 66,522 rows use the models with low-pass
       augmentation; the 4,885 → 30,663 drops in the text compare both sizes without it (30,663 without low-pass: None 172, traditional 187, threshold 206).</p>
 
     <h4>2. For Current 478 Testing Images Dataset</h4>
-    <img class="xfig" src="data/exp/fig/fig2c_478.png?v=1" alt="Fig. 2c library size, 478 images">
-    <table class="xt" style="margin-top:10px"><thead><tr><th>Library (entries)</th><th>None</th><th>traditional</th>
+    <img class="xfig" src="data/exp/fig/fig2c_478.png?v=2" alt="Fig. 2c library size, 478 images">
+    <table class="xt" style="margin-top:10px"><thead><tr><th>Library (entries)</th><th>Metric</th><th>None</th><th>traditional</th>
       <th>threshold (ours)</th><th>softThreshold_exp (ours)</th><th>softThreshold_power (ours)</th></tr></thead><tbody>
-      <tr><td>4,885</td><td>235/478 (49.2%)<br><span class="note">235/340 (69.1%)</span></td><td>256/478 (53.6%)<br><span class="note">256/340 (75.3%)</span></td><td>274/478 (57.3%)<br><span class="note">274/340 (80.6%)</span></td><td>259/478 (54.2%)<br><span class="note">259/340 (76.2%)</span></td><td>272/478 (56.9%)<br><span class="note">272/340 (80.0%)</span></td></tr>
-      <tr><td>30,663</td><td>206/478 (43.1%)<br><span class="note">205/340 (60.3%)</span></td><td>235/478 (49.2%)<br><span class="note">226/340 (66.5%)</span></td><td>277/478 (57.9%)<br><span class="note">256/340 (75.3%)</span></td><td>322/478 (67.4%)<br><span class="note">298/340 (87.6%)</span></td><td>300/478 (62.8%)<br><span class="note">280/340 (82.4%)</span></td></tr>
-      <tr><td>66,522</td><td>189/478 (39.5%)<br><span class="note">189/340 (55.6%)</span></td><td>223/478 (46.7%)<br><span class="note">217/340 (63.8%)</span></td><td>255/478 (53.3%)<br><span class="note">236/340 (69.4%)</span></td><td class="pending">training</td><td class="pending">training</td></tr>
+      <tr><td rowspan="2">4,885</td><td>Exact Top-10</td><td>235/478 (49.2%)<br><span class="note">235/340 (69.1%)</span></td><td>256/478 (53.6%)<br><span class="note">256/340 (75.3%)</span></td><td>274/478 (57.3%)<br><span class="note">274/340 (80.6%)</span></td><td>259/478 (54.2%)<br><span class="note">259/340 (76.2%)</span></td><td>272/478 (56.9%)<br><span class="note">272/340 (80.0%)</span></td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td>291/478 (60.9%)<br><span class="note">280/340 (82.4%)</span></td><td>306/478 (64.0%)<br><span class="note">295/340 (86.8%)</span></td><td>315/478 (65.9%)<br><span class="note">299/340 (87.9%)</span></td><td>304/478 (63.6%)<br><span class="note">290/340 (85.3%)</span></td><td>322/478 (67.4%)<br><span class="note">301/340 (88.5%)</span></td></tr>
+      <tr><td rowspan="2">30,663</td><td>Exact Top-10</td><td>206/478 (43.1%)<br><span class="note">205/340 (60.3%)</span></td><td>235/478 (49.2%)<br><span class="note">226/340 (66.5%)</span></td><td>277/478 (57.9%)<br><span class="note">256/340 (75.3%)</span></td><td>322/478 (67.4%)<br><span class="note">298/340 (87.6%)</span></td><td>300/478 (62.8%)<br><span class="note">280/340 (82.4%)</span></td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td>347/478 (72.6%)<br><span class="note">283/340 (83.2%)</span></td><td>376/478 (78.7%)<br><span class="note">300/340 (88.2%)</span></td><td>390/478 (81.6%)<br><span class="note">302/340 (88.8%)</span></td><td>422/478 (88.3%)<br><span class="note">323/340 (95.0%)</span></td><td>397/478 (83.1%)<br><span class="note">307/340 (90.3%)</span></td></tr>
+      <tr><td rowspan="2">66,522</td><td>Exact Top-10</td><td>189/478 (39.5%)<br><span class="note">189/340 (55.6%)</span></td><td>223/478 (46.7%)<br><span class="note">217/340 (63.8%)</span></td><td>255/478 (53.3%)<br><span class="note">236/340 (69.4%)</span></td><td class="pending">training</td><td class="pending">training</td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td>326/478 (68.2%)<br><span class="note">268/340 (78.8%)</span></td><td>370/478 (77.4%)<br><span class="note">297/340 (87.4%)</span></td><td>384/478 (80.3%)<br><span class="note">296/340 (87.1%)</span></td><td class="pending">training</td><td class="pending">training</td></tr>
     </tbody></table>
-    <p class="note">Cells = exact Top-10 (h = 0) on all 478 real images; second line = on the 340 images whose protein is in all three
+    <p class="note">Cells = Top-10 (h = 0) on all 478 real images, exact and Seq. ≥ 30 % as in 1; second line = on the 340 images whose protein is in all three
       libraries (the chart uses these 340). The 4,885 library does not contain 14 of the 36 test proteins (138 CryoPPP images), so those
-      images can never be an exact hit at 4,885. Same models as in 1 (4,885 without low-pass augmentation; 30,663 / 66,522 with it).</p>
+      images can never be an exact hit at 4,885 (30,663 and 66,522 contain all 36). Same models as in 1 (4,885 without low-pass augmentation; 30,663 / 66,522 with it).</p>
   </main>
 
   <script type="module">
