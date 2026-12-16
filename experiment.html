@@ -55,7 +55,7 @@
             <li>232 experimental 2D class averages of 12 proteins. This is the benchmark used so far
               (the "previous" columns in Section 3).</li>
             <li>CryoPPP 2D class-average montages of 17 EMPIAR entries, cut into single 128 × 128 panels (blank panels removed).
-              15 entries have a PDB id (161 images). The 2 entries without a PDB id are listed first as <b>TBA</b> and are not used.</li>
+              15 entries have a PDB id (161 images). The 2 entries without a fitted model (EMD-8731 influenza HA, EMD-7550 rabbit muscle aldolase, 44 images) are listed first; William confirmed their protein labels as <b>6WXB</b> and <b>5VY5</b> (16/12/2026). They are not yet included in the results.</li>
           </ul></li>
         <li><b>EMPIAR</b>: curated 2D class averages of 9 further EMPIAR proteins (85 images). For 9OTO only the 4 best
           non-redundant views are kept (side, top, tilted and oblique); rotated or flipped copies of the same view were dropped.</li>
@@ -197,7 +197,7 @@
       ${line("ID", B.map((r) => `<td class="${cls(r)}"><span class="pid">${esc(r.id)}</span>${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}</td>`).join(""))}
       ${line("Views", B.map((r) => `<td class="${cls(r)}">${player(r.files)}</td>`).join(""))}
       ${line("Quantity", B.map((r) => `<td class="${cls(r)}">${r.n}</td>`).join(""))}
-      ${line("isUsing", B.map((r) => `<td class="${cls(r)}">${r.using ? '<span class="use-yes">✓</span>' : '<span class="use-no" title="not used: no PDB id">✕</span>'}</td>`).join(""))}
+      ${line("isUsing", B.map((r) => `<td class="${cls(r)}">${r.using ? '<span class="use-yes">✓</span>' : '<span class="use-no" title="not yet evaluated">✕</span>'}</td>`).join(""))}
       ${line("Source", B.map((r) => `<td class="${cls(r)}">${esc(r.source).replace("/", "/<wbr>")}</td>`).join(""))}
       </tbody></table>`).join("");
     document.getElementById("st-table").innerHTML = strategyTable(st);
