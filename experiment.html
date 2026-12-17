@@ -124,10 +124,10 @@
     <div class="card"><p>With the final augmentation recipe (plus low-pass augmentation) on the full library of 30,663 entries
       (PDB projections + EMDB map projections), we trained seven CNN and transformer architectures with each label-smoothing
       strategy. Without label smoothing the average exact identification is 76.0 %; traditional label smoothing gives 80.3 %;
-      every sequence-informed variant beats traditional label smoothing for every architecture (average 89.0–92.9 %).
+      every sequence-informed variant beats traditional label smoothing for every architecture (average 89.0 % threshold, 92.0 % softThreshold_exp).
       SwinV2-B with softThreshold_power reaches 221/232 exact (95.3 %) and 224/232 sequence-related (96.6 %).</p>
       <p class="note">ConvNeXt "traditional" is the recipe-#98 run; all other points use recipe #107. softThreshold_power was run for SwinV2-B only.</p></div>
-    <img class="xfig" style="max-width:1000px" src="data/exp/fig/fig2b.png?v=2" alt="Fig. 2b label smoothing x architectures: exact and sequence-related Top-10">
+    <img class="xfig" style="max-width:1000px" src="data/exp/fig/fig2b.png?v=3" alt="Fig. 2b label smoothing x architectures: exact and sequence-related Top-10">
 
     <h2>5. Experiments with different library sizes</h2>
     <div class="card">
