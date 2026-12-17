@@ -38,15 +38,15 @@
         const d = p.files.map((f) => det[f]);
         const ex = d.filter((x) => x.rank <= 10).length, sq = d.filter((x) => x.seq).length;
         te += ex; ts_ += sq; tn += p.n;
-        const fail = p.files.filter((f) => det[f].rank > 10);
+        const fail = p.files.filter((f) => det[f].rank > 10), failS = p.files.filter((f) => !det[f].seq);
         const info = Object.fromEntries(p.files.map((f) =>
           [f, `rank of ${p.id}: ${det[f].rank} · top-1: ${det[f].top10[0]}${det[f].seq ? " · seq ≥30 % hit" : ""}`]));
         return `<tr class="${srcClass(p.source)}"><td><span class="pid">${esc(p.id)}</span></td><td>${player(p.files, info)}</td>
-          <td>${pct(ex, p.n)}</td><td>${pct(sq, p.n)}</td><td>${player(fail, info)}</td><td>${esc(p.source)}</td></tr>`;
+          <td>${pct(ex, p.n)}</td><td>${player(fail, info)}</td><td>${pct(sq, p.n)}</td><td>${player(failS, info)}</td><td>${esc(p.source)}</td></tr>`;
       }).join("");
       return `<h2>${title}</h2><p class="note">${note}</p>${legend()}<table class="xt"><thead><tr><th>ID</th><th>Views</th>
-        <th>exact prediction</th><th>sequence similarity</th><th>failed views (exact, not in Top-10)</th><th>Source</th></tr></thead>
-        <tbody>${body}<tr><td><b>All</b></td><td></td><td><b>${pct(te, tn)}</b></td><td><b>${pct(ts_, tn)}</b></td><td></td><td></td></tr>
+        <th>exact prediction</th><th>failed views (exact, not in Top-10)</th><th>sequence similarity</th><th>failed views (sequence similarity, not in Top-10)</th><th>Source</th></tr></thead>
+        <tbody>${body}<tr><td><b>All</b></td><td></td><td><b>${pct(te, tn)}</b></td><td></td><td><b>${pct(ts_, tn)}</b></td><td></td><td></td></tr>
         </tbody></table>`;
     }
     const used = ts.filter((p) => p.using);
