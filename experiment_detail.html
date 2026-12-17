@@ -50,13 +50,13 @@
         </tbody></table>`;
     }
     const used = ts.filter((p) => p.using);
-    const su = used.filter((p) => p.set === "v3_232");
-    const nAll = used.reduce((a, p) => a + p.n, 0), nSu = su.reduce((a, p) => a + p.n, 0);
+    const su = used.filter((p) => p.phase === 1), ph2 = used.filter((p) => p.phase === 2);
+    const nPh2 = ph2.reduce((a, p) => a + p.n, 0), nSu = su.reduce((a, p) => a + p.n, 0);
     document.getElementById("body").innerHTML =
-      section(`1. ${nSu} real testing dataset (previous)`, su,
+      section(`1. Real testing phase 1 (${nSu} images)`, su,
         "ProfessorSu/William images. Hover over an image to see its file name, the rank of the correct entry and the top-1 prediction.") +
-      section(`2. ${nAll} real testing dataset (current)`, used,
-        "ProfessorSu/William + EMPIAR images. Hover over an image to see its file name, the rank of the correct entry and the top-1 prediction.");
+      section(`2. Real testing phase 2 (${nPh2} images)`, ph2,
+        "ProfessorSu/William CryoPPP + EMPIAR images. Hover over an image to see its file name, the rank of the correct entry and the top-1 prediction.");
     startPlayers();
   </script>
 </body>

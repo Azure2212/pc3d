@@ -52,7 +52,7 @@ export function strategyTable(rows, withLink = true) {
   const cell = (r, a, b) =>
     r[a] ? `<td class="${r[a][b] === best[`${a}.${b}`] ? "best" : ""}">${pct(r[a][b], r[a].n)}</td>`
          : `<td class="pending">pending</td>`;
-  const curN = rows.find((r) => r.cur)?.cur.n ?? 478;
+  const curN = rows.find((r) => r.cur)?.cur.n ?? 290;
   // rows with the same strategy name are grouped: one merged Strategy cell (rowspan) + a white gap row after each group
   const groups = [];
   for (const r of rows) (groups.length && groups.at(-1)[0].name === r.name ? groups.at(-1) : (groups.push([]), groups.at(-1))).push(r);
@@ -72,8 +72,8 @@ export function strategyTable(rows, withLink = true) {
   }).join("");
   return `<table class="xt"><thead>
     <tr><th rowspan="2">#</th><th rowspan="2">Strategy</th><th rowspan="2">Parameters</th>
-      <th colspan="2">232 real testing set (previous)</th><th class="gap" rowspan="2"></th>
-      <th colspan="2">${curN} real testing set (current)</th>${withLink ? '<th rowspan="2">Experiment details</th>' : ""}</tr>
+      <th colspan="2">Real testing phase 1 (232 images)</th><th class="gap" rowspan="2"></th>
+      <th colspan="2">Real testing phase 2 (${curN} images)</th>${withLink ? '<th rowspan="2">Experiment details</th>' : ""}</tr>
     <tr><th>exact prediction</th><th>sequence similarity</th><th>exact prediction</th><th>sequence similarity</th></tr></thead><tbody>
     ${body}
     </tbody></table>`;
