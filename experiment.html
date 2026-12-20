@@ -183,6 +183,61 @@
       so those images can never be an exact hit at 4,885 (30,663 and 66,522 contain all of them). 6WXB / 5VY5 images from EMD-8731 / EMD-7550 are
       labelled by protein (no fitted model), so an exact hit needs that specific entry. Same models as in 1 (4,885 without low-pass augmentation;
       30,663 / 66,522 with it).</p>
+    <!-- ensK -->
+    <h2>6. Multi-image testing (K images of the same protein)</h2>
+    <div class="card">
+      <p>In practice a user can give several different images of the same protein. We test how much combining K images helps,
+        offline from the saved h = 0 probabilities of the 30,663-entry SwinV2-B models (no retraining). For each test protein we draw
+        K distinct images at random (200 draws per protein and K, fixed seed), fuse their K probability vectors into one ranking,
+        and count a hit if the true entry is Top-1 / in the Top-10 of the fused ranking. A protein's score is its hit rate over the
+        draws; the tables give the mean over the proteins of the phase (every protein counts once, however many images it has).</p>
+      <p>Example (phase 2, softThreshold_power, K = 5): 16.9 / 32.9 means that 5 random images of a
+        phase-2 protein give the correct entry as Top-1 in 16.9 % and inside the Top-10 in
+        32.9 % of the draws, on average over the 25 proteins. K = 1 is the single-image accuracy, averaged per protein.</p>
+      <p class="note">Majority vote (main tables): each image votes for its own Top-1; ties and the rest of the ranking use the mean probability.
+        A protein with fewer than K images uses all of its images. Exact match only.</p>
+    </div>
+    <h4>1. Real testing phase 1 (12 proteins, 232 images)</h4>
+    <img class="xfig" src="data/exp/fig/ensK_phase1.png?v=1" alt="Multi-image testing, phase 1">
+    <table class="xt" style="margin-top:10px"><thead><tr><th>Label smoothing</th><th>K = 1</th><th>K = 2</th><th>K = 3</th><th>K = 5</th><th>K = 7</th><th>K = 10</th></tr></thead><tbody>
+      <tr><td class="l">None</td><td>41.8 / 73.9</td><td>50.0 / 81.3</td><td>52.2 / 83.6</td><td>52.3 / 83.5</td><td>53.7 / 83.3</td><td>51.0 / 83.3</td></tr>
+      <tr><td class="l">traditional</td><td>46.2 / 77.7</td><td>53.5 / 86.6</td><td>56.3 / 89.3</td><td>58.0 / 90.3</td><td>60.5 / 91.0</td><td>60.6 / 91.5</td></tr>
+      <tr><td class="l">threshold (ours)</td><td>43.6 / 88.8</td><td>50.8 / 95.5</td><td>53.0 / 97.2</td><td>56.0 / 98.4</td><td>56.9 / 99.1</td><td>56.5 / 99.9</td></tr>
+      <tr><td class="l">softThreshold_exp (ours)</td><td>49.0 / 94.6</td><td class="best">54.8 / 99.5</td><td class="best">55.7 / 99.7</td><td class="best">57.8 / 100.0</td><td class="best">58.7 / 100.0</td><td class="best">58.6 / 100.0</td></tr>
+      <tr><td class="l">softThreshold_power (ours)</td><td class="best">52.2 / 94.7</td><td>55.4 / 98.3</td><td>59.0 / 99.4</td><td>59.4 / 99.8</td><td class="best">59.9 / 100.0</td><td class="best">58.9 / 100.0</td></tr>
+    </tbody></table>
+    <p class="note">Cells = Top-1 / Top-10 (%), majority vote. Bold green = best Top-10 in the column. Proteins with fewer than K images: K = 2: 0, K = 3: 0, K = 5: 1, K = 7: 1, K = 10: 1 of 12.</p>
+    <p style="margin-top:14px"><b>Fusion rules at K = 5</b> (phase 1)</p>
+    <table class="xt" style="margin-top:10px"><thead><tr><th>Label smoothing</th><th>Majority vote</th><th>Mean prob.</th><th>Mean log-prob.</th><th>Max prob.</th><th>Reciprocal-rank</th><th>Entropy-weighted mean</th></tr></thead><tbody>
+      <tr><td class="l">None</td><td>52.3 / 83.5</td><td>53.4 / 83.5</td><td><b>55.8</b> / 84.5</td><td>54.7 / 83.6</td><td>53.1 / <b>84.9</b></td><td>53.5 / 83.6</td></tr>
+      <tr><td class="l">traditional</td><td>58.0 / 90.3</td><td>56.6 / 90.3</td><td><b>59.6</b> / <b>90.4</b></td><td>54.0 / 89.9</td><td>47.8 / 89.5</td><td>55.7 / 90.2</td></tr>
+      <tr><td class="l">threshold (ours)</td><td><b>56.0</b> / 98.4</td><td>55.1 / 98.4</td><td>54.5 / <b>99.3</b></td><td>51.3 / 93.2</td><td>50.8 / 98.8</td><td>53.6 / 98.3</td></tr>
+      <tr><td class="l">softThreshold_exp (ours)</td><td>57.8 / <b>100.0</b></td><td><b>59.1</b> / <b>100.0</b></td><td>57.2 / <b>100.0</b></td><td>58.5 / 99.9</td><td>50.1 / 100.0</td><td>59.1 / <b>100.0</b></td></tr>
+      <tr><td class="l">softThreshold_power (ours)</td><td><b>59.4</b> / 99.8</td><td>58.4 / 99.8</td><td>57.8 / <b>100.0</b></td><td>56.7 / 99.7</td><td>53.2 / <b>100.0</b></td><td>58.0 / 99.8</td></tr>
+    </tbody></table>
+    <p class="note">Bold = best rule in the row (Top-1 and Top-10 separately). Mean log-prob. = product of probabilities; Reciprocal-rank = sum of
+      1 / (60 + rank) over each image's Top-50; Entropy-weighted = mean prob. weighted by 1 − normalised entropy of each image.</p>
+    <h4>2. Real testing phase 2 (25 proteins, 290 images)</h4>
+    <img class="xfig" src="data/exp/fig/ensK_phase2.png?v=1" alt="Multi-image testing, phase 2">
+    <table class="xt" style="margin-top:10px"><thead><tr><th>Label smoothing</th><th>K = 1</th><th>K = 2</th><th>K = 3</th><th>K = 5</th><th>K = 7</th><th>K = 10</th></tr></thead><tbody>
+      <tr><td class="l">None</td><td>3.9 / 14.9</td><td>4.6 / 18.2</td><td>4.4 / 19.8</td><td>4.3 / 22.6</td><td>3.2 / 24.2</td><td>3.9 / 24.1</td></tr>
+      <tr><td class="l">traditional</td><td>6.6 / 20.5</td><td>6.0 / 25.1</td><td>6.9 / 23.8</td><td>8.2 / 24.5</td><td>8.1 / 26.0</td><td>8.0 / 26.1</td></tr>
+      <tr><td class="l">threshold (ours)</td><td>9.5 / 26.3</td><td>9.5 / 28.8</td><td>10.7 / 28.8</td><td>12.4 / 29.9</td><td>12.0 / 31.0</td><td>12.0 / 31.7</td></tr>
+      <tr><td class="l">softThreshold_exp (ours)</td><td class="best">11.2 / 34.4</td><td class="best">12.0 / 37.6</td><td class="best">13.3 / 38.8</td><td class="best">14.0 / 41.2</td><td class="best">14.2 / 42.4</td><td class="best">14.4 / 41.9</td></tr>
+      <tr><td class="l">softThreshold_power (ours)</td><td>11.7 / 29.4</td><td>13.0 / 33.9</td><td>14.6 / 33.8</td><td>16.9 / 32.9</td><td>17.6 / 32.9</td><td>18.1 / 32.7</td></tr>
+    </tbody></table>
+    <p class="note">Cells = Top-1 / Top-10 (%), majority vote. Bold green = best Top-10 in the column. Proteins with fewer than K images: K = 2: 0, K = 3: 1, K = 5: 6, K = 7: 9, K = 10: 11 of 25.</p>
+    <p style="margin-top:14px"><b>Fusion rules at K = 5</b> (phase 2)</p>
+    <table class="xt" style="margin-top:10px"><thead><tr><th>Label smoothing</th><th>Majority vote</th><th>Mean prob.</th><th>Mean log-prob.</th><th>Max prob.</th><th>Reciprocal-rank</th><th>Entropy-weighted mean</th></tr></thead><tbody>
+      <tr><td class="l">None</td><td>4.3 / 22.6</td><td>4.3 / 22.6</td><td><b>7.5</b> / 17.0</td><td>4.1 / 20.6</td><td>5.9 / 17.4</td><td>3.9 / <b>22.8</b></td></tr>
+      <tr><td class="l">traditional</td><td>8.2 / 24.5</td><td>8.3 / 24.5</td><td><b>8.5</b> / <b>25.8</b></td><td>6.5 / 21.8</td><td>4.9 / 25.5</td><td>8.4 / 24.7</td></tr>
+      <tr><td class="l">threshold (ours)</td><td>12.4 / 29.9</td><td>11.2 / 30.1</td><td><b>18.8</b> / 32.4</td><td>5.3 / 27.2</td><td>14.1 / <b>33.6</b></td><td>10.7 / 30.3</td></tr>
+      <tr><td class="l">softThreshold_exp (ours)</td><td><b>14.0</b> / <b>41.2</b></td><td>13.4 / 40.8</td><td>13.1 / 41.0</td><td>11.5 / 38.7</td><td>8.6 / 39.5</td><td>13.4 / 40.5</td></tr>
+      <tr><td class="l">softThreshold_power (ours)</td><td>16.9 / 32.9</td><td>16.2 / 32.7</td><td>15.5 / <b>35.2</b></td><td>8.1 / 33.0</td><td><b>17.1</b> / 34.5</td><td>15.9 / 32.8</td></tr>
+    </tbody></table>
+    <p class="note">Bold = best rule in the row (Top-1 and Top-10 separately). Mean log-prob. = product of probabilities; Reciprocal-rank = sum of
+      1 / (60 + rank) over each image's Top-50; Entropy-weighted = mean prob. weighted by 1 − normalised entropy of each image.</p>
+<!-- /ensK -->
   </main>
 
   <script type="module">
