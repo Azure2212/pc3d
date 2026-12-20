@@ -187,18 +187,19 @@
     <!-- ensK -->
     <h2>6. Multi-image testing (K images of the same protein)</h2>
     <div class="card">
-      <p>In practice a user can give several different images of the same protein. We test how much combining K images helps,
-        offline from the saved h = 0 probabilities of the 30,663-entry SwinV2-B models (no retraining). For each test protein we draw
-        K distinct images at random (200 draws per protein and K, fixed seed), fuse their K probability vectors into one ranking,
-        and count a hit if the true entry is in the Top-10 of the fused ranking (exact) or if some entry of that Top-10 shares ≥ 30 % sequence identity with it (Seq. ≥ 30 %). A protein's score is its hit rate over the
-        draws; the tables give the mean over the proteins of the phase (every protein counts once, however many images it has).</p>
-      <p>Example (phase 2, softThreshold_power, K = 5): 32.9 (exact) means that 5 random images of a
-        phase-2 protein put the correct entry inside the Top-10 in 32.9 % of the draws, on average over the 25 proteins. K = 1 is the single-image accuracy, averaged per protein.</p>
-      <p class="note">Majority vote (main tables): each image votes for its own Top-1; ties and the rest of the ranking use the mean probability.
-        A protein with fewer than K images uses all of its images.</p>
+      <p>Current practice: predict every image on its own, then vote on how often each label appears among the predictions.
+        Below are the strategies we consider to improve this ensembled testing (6.1 – 6.8); each is reported on real testing
+        phase 1 (a) and phase 2 (b). Strategies not run yet are left blank.</p>
+      <p class="note">Common protocol: for each test protein we draw K distinct images at random (K = 1, 2, 3, 5, 7, 10; 200 draws per protein
+        and K; fixed seed) and fuse their K probability vectors into one Top-10. A protein's score is its hit rate over the draws; tables give the mean
+        over the proteins of the phase (each protein counts once). A protein with fewer than K images uses all of its images. Models: SwinV2-B,
+        30,663 entries, h = 0. Example (6.1, phase 2, softThreshold_power, K = 5): 32.9 % exact means that
+        5 random images of a phase-2 protein put the correct entry inside the Top-10 in that share of the draws, on average over the 25 proteins.</p>
     </div>
-    <h4>1. Real testing phase 1 (12 proteins, 232 images)</h4>
-    <img class="xfig" src="data/exp/fig/ensK_phase1.png?v=4" alt="Multi-image testing, phase 1">
+    <h3>6.1 · Evaluation by number of images K (majority vote)</h3>
+    <div class="card"><p><b>Description:</b> For each test protein, draw K random images (K = 1, 2, 3, 5, 7, 10), 200 times, fixed seed. Each image gives a probability vector. The K vectors are combined by majority vote into one Top-10 list (each image votes for its own Top-1; ties and the rest of the ranking use the mean probability). Scored by exact Top-10 and Seq. ≥ 30 % Top-10, separately for phase 1 and phase 2.</p></div>
+    <h4>a. Real testing phase 1 (232 images, 12 proteins)</h4>
+    <img class="xfig" src="data/exp/fig/ensK_phase1.png?v=5" alt="Multi-image testing, phase 1">
     <table class="xt" style="margin-top:10px"><thead><tr><th>Label smoothing</th><th>Metric</th><th>K = 1</th><th>K = 2</th><th>K = 3</th><th>K = 5</th><th>K = 7</th><th>K = 10</th></tr></thead><tbody>
       <tr><td class="l" rowspan="2">None</td><td>Exact Top-10</td><td>73.9%</td><td>81.3%</td><td>83.6%</td><td>83.5%</td><td>83.3%</td><td>83.3%</td></tr>
       <tr><td>Seq. ≥ 30 % Top-10</td><td>91.6%</td><td>97.0%</td><td>99.3%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
@@ -215,28 +216,9 @@
       <tr><td class="l" rowspan="2">softThreshold_power (ours)</td><td>Exact Top-10</td><td class="best">94.7%</td><td>98.3%</td><td>99.4%</td><td>99.8%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
       <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">96.5%</td><td class="best">99.6%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
     </tbody></table>
-    <p class="note">Majority vote. Exact = the true entry is in the fused Top-10; Seq. ≥ 30 % = some fused Top-10 entry shares ≥ 30 % sequence identity with the true entry. Bold green = best in the column for that metric. Proteins with fewer than K images: K = 2: 0, K = 3: 0, K = 5: 1, K = 7: 1, K = 10: 1 of 12.</p>
-    <p style="margin-top:14px"><b>Fusion rules at K = 5</b> (phase 1)</p>
-    <table class="xt" style="margin-top:10px"><thead><tr><th>Label smoothing</th><th>Metric</th><th>Majority vote</th><th>Mean prob.</th><th>Mean log-prob.</th><th>Max prob.</th><th>Reciprocal-rank</th><th>Entropy-weighted mean</th></tr></thead><tbody>
-      <tr><td class="l" rowspan="2">None</td><td>Exact Top-10</td><td>83.5%</td><td>83.5%</td><td>84.5%</td><td>83.6%</td><td>84.9%</td><td>83.6%</td></tr>
-      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td>99.9%</td><td class="best">100.0%</td></tr>
-      <tr class="sep"><td colspan="8" style="height:10px;padding:0;border:none;background:transparent"></td></tr>
-      <tr><td class="l" rowspan="2">traditional</td><td>Exact Top-10</td><td>90.3%</td><td>90.3%</td><td>90.4%</td><td>89.9%</td><td>89.5%</td><td>90.2%</td></tr>
-      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td>99.9%</td><td class="best">100.0%</td></tr>
-      <tr class="sep"><td colspan="8" style="height:10px;padding:0;border:none;background:transparent"></td></tr>
-      <tr><td class="l" rowspan="2">threshold (ours)</td><td>Exact Top-10</td><td>98.4%</td><td>98.4%</td><td>99.3%</td><td>93.2%</td><td>98.8%</td><td>98.3%</td></tr>
-      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
-      <tr class="sep"><td colspan="8" style="height:10px;padding:0;border:none;background:transparent"></td></tr>
-      <tr><td class="l" rowspan="2">softThreshold_exp (ours)</td><td>Exact Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">99.9%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
-      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
-      <tr class="sep"><td colspan="8" style="height:10px;padding:0;border:none;background:transparent"></td></tr>
-      <tr><td class="l" rowspan="2">softThreshold_power (ours)</td><td>Exact Top-10</td><td>99.8%</td><td>99.8%</td><td class="best">100.0%</td><td>99.7%</td><td class="best">100.0%</td><td>99.8%</td></tr>
-      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
-    </tbody></table>
-    <p class="note">Bold green = best label smoothing in the column for that metric. Mean log-prob. = product of probabilities; Reciprocal-rank = sum of
-      1 / (60 + rank) over each image's Top-50; Entropy-weighted = mean prob. weighted by 1 − normalised entropy of each image.</p>
-    <h4>2. Real testing phase 2 (25 proteins, 290 images)</h4>
-    <img class="xfig" src="data/exp/fig/ensK_phase2.png?v=4" alt="Multi-image testing, phase 2">
+    <p class="note">Exact = the true entry is in the fused Top-10; Seq. ≥ 30 % = some fused Top-10 entry shares ≥ 30 % sequence identity with the true entry. Bold green = best label smoothing in the column for that metric. Proteins with fewer than K images: K = 2: 0, K = 3: 0, K = 5: 1, K = 7: 1, K = 10: 1 of 12.</p>
+    <h4>b. Real testing phase 2 (290 images, 25 proteins)</h4>
+    <img class="xfig" src="data/exp/fig/ensK_phase2.png?v=5" alt="Multi-image testing, phase 2">
     <table class="xt" style="margin-top:10px"><thead><tr><th>Label smoothing</th><th>Metric</th><th>K = 1</th><th>K = 2</th><th>K = 3</th><th>K = 5</th><th>K = 7</th><th>K = 10</th></tr></thead><tbody>
       <tr><td class="l" rowspan="2">None</td><td>Exact Top-10</td><td>14.9%</td><td>18.2%</td><td>19.8%</td><td>22.6%</td><td>24.2%</td><td>24.1%</td></tr>
       <tr><td>Seq. ≥ 30 % Top-10</td><td>53.5%</td><td>57.7%</td><td>60.5%</td><td>61.4%</td><td>61.0%</td><td>60.1%</td></tr>
@@ -253,8 +235,28 @@
       <tr><td class="l" rowspan="2">softThreshold_power (ours)</td><td>Exact Top-10</td><td>29.4%</td><td>33.9%</td><td>33.8%</td><td>32.9%</td><td>32.9%</td><td>32.7%</td></tr>
       <tr><td>Seq. ≥ 30 % Top-10</td><td>65.7%</td><td>67.2%</td><td>66.0%</td><td>65.7%</td><td>66.0%</td><td>66.0%</td></tr>
     </tbody></table>
-    <p class="note">Majority vote. Exact = the true entry is in the fused Top-10; Seq. ≥ 30 % = some fused Top-10 entry shares ≥ 30 % sequence identity with the true entry. Bold green = best in the column for that metric. Proteins with fewer than K images: K = 2: 0, K = 3: 1, K = 5: 6, K = 7: 9, K = 10: 11 of 25.</p>
-    <p style="margin-top:14px"><b>Fusion rules at K = 5</b> (phase 2)</p>
+    <p class="note">Exact = the true entry is in the fused Top-10; Seq. ≥ 30 % = some fused Top-10 entry shares ≥ 30 % sequence identity with the true entry. Bold green = best label smoothing in the column for that metric. Proteins with fewer than K images: K = 2: 0, K = 3: 1, K = 5: 6, K = 7: 9, K = 10: 11 of 25.</p>
+    <h3>6.2 · Other fusion rules instead of voting</h3>
+    <div class="card"><p><b>Description:</b> Same draws as 6.1, but the K probability vectors are fused by: mean probability; mean log-probability (= product of probabilities); max probability; reciprocal-rank (sum of 1 / (60 + rank) over each image's Top-50); entropy-weighted mean (each image weighted by 1 − its normalised entropy). Majority vote is repeated as the reference column. Shown at K = 5.</p></div>
+    <h4>a. Real testing phase 1 (232 images, 12 proteins)</h4>
+    <table class="xt" style="margin-top:10px"><thead><tr><th>Label smoothing</th><th>Metric</th><th>Majority vote</th><th>Mean prob.</th><th>Mean log-prob.</th><th>Max prob.</th><th>Reciprocal-rank</th><th>Entropy-weighted mean</th></tr></thead><tbody>
+      <tr><td class="l" rowspan="2">None</td><td>Exact Top-10</td><td>83.5%</td><td>83.5%</td><td>84.5%</td><td>83.6%</td><td>84.9%</td><td>83.6%</td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td>99.9%</td><td class="best">100.0%</td></tr>
+      <tr class="sep"><td colspan="8" style="height:10px;padding:0;border:none;background:transparent"></td></tr>
+      <tr><td class="l" rowspan="2">traditional</td><td>Exact Top-10</td><td>90.3%</td><td>90.3%</td><td>90.4%</td><td>89.9%</td><td>89.5%</td><td>90.2%</td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td>99.9%</td><td class="best">100.0%</td></tr>
+      <tr class="sep"><td colspan="8" style="height:10px;padding:0;border:none;background:transparent"></td></tr>
+      <tr><td class="l" rowspan="2">threshold (ours)</td><td>Exact Top-10</td><td>98.4%</td><td>98.4%</td><td>99.3%</td><td>93.2%</td><td>98.8%</td><td>98.3%</td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
+      <tr class="sep"><td colspan="8" style="height:10px;padding:0;border:none;background:transparent"></td></tr>
+      <tr><td class="l" rowspan="2">softThreshold_exp (ours)</td><td>Exact Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">99.9%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
+      <tr class="sep"><td colspan="8" style="height:10px;padding:0;border:none;background:transparent"></td></tr>
+      <tr><td class="l" rowspan="2">softThreshold_power (ours)</td><td>Exact Top-10</td><td>99.8%</td><td>99.8%</td><td class="best">100.0%</td><td>99.7%</td><td class="best">100.0%</td><td>99.8%</td></tr>
+      <tr><td>Seq. ≥ 30 % Top-10</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td><td class="best">100.0%</td></tr>
+    </tbody></table>
+    <p class="note">Exact = the true entry is in the fused Top-10; Seq. ≥ 30 % = some fused Top-10 entry shares ≥ 30 % sequence identity with the true entry. Bold green = best label smoothing in the column (fusion rule) for that metric.</p>
+    <h4>b. Real testing phase 2 (290 images, 25 proteins)</h4>
     <table class="xt" style="margin-top:10px"><thead><tr><th>Label smoothing</th><th>Metric</th><th>Majority vote</th><th>Mean prob.</th><th>Mean log-prob.</th><th>Max prob.</th><th>Reciprocal-rank</th><th>Entropy-weighted mean</th></tr></thead><tbody>
       <tr><td class="l" rowspan="2">None</td><td>Exact Top-10</td><td>22.6%</td><td>22.6%</td><td>17.0%</td><td>20.6%</td><td>17.4%</td><td>22.8%</td></tr>
       <tr><td>Seq. ≥ 30 % Top-10</td><td>61.4%</td><td>61.4%</td><td>56.4%</td><td>61.7%</td><td>55.8%</td><td>61.4%</td></tr>
@@ -271,8 +273,43 @@
       <tr><td class="l" rowspan="2">softThreshold_power (ours)</td><td>Exact Top-10</td><td>32.9%</td><td>32.7%</td><td>35.2%</td><td>33.0%</td><td>34.5%</td><td>32.8%</td></tr>
       <tr><td>Seq. ≥ 30 % Top-10</td><td>65.7%</td><td>65.7%</td><td>68.4%</td><td>66.6%</td><td>64.4%</td><td>65.6%</td></tr>
     </tbody></table>
-    <p class="note">Bold green = best label smoothing in the column for that metric. Mean log-prob. = product of probabilities; Reciprocal-rank = sum of
-      1 / (60 + rank) over each image's Top-50; Entropy-weighted = mean prob. weighted by 1 − normalised entropy of each image.</p>
+    <p class="note">Exact = the true entry is in the fused Top-10; Seq. ≥ 30 % = some fused Top-10 entry shares ≥ 30 % sequence identity with the true entry. Bold green = best label smoothing in the column (fusion rule) for that metric.</p>
+    <h3>6.3 · Calibration before fusion</h3>
+    <div class="card"><p><b>Description:</b> Temperature-scale each model's probabilities (temperature fitted on a validation set of synthetic projections, never on test images), then fuse with the rules of 6.2, so that mean / product fusion treats all label-smoothing variants fairly.</p></div>
+    <h4>a. Real testing phase 1 (232 images, 12 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h4>b. Real testing phase 2 (290 images, 25 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h3>6.4 · Sequence-similarity-aware fusion</h3>
+    <div class="card"><p><b>Description:</b> After fusing, each entry also receives part of the score of its neighbours with ≥ 30 % sequence identity; alternatively, vote first at the protein-family level, then pick the entry inside the winning family. An image that lands on a close relative then still supports the true entry (same idea as our label smoothing).</p></div>
+    <h4>a. Real testing phase 1 (232 images, 12 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h4>b. Real testing phase 2 (290 images, 25 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h3>6.5 · Filtering weak images before fusion</h3>
+    <div class="card"><p><b>Description:</b> Drop images whose prediction is very uncertain (high entropy) or disagrees with the majority, then fuse the remaining images.</p></div>
+    <h4>a. Real testing phase 1 (232 images, 12 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h4>b. Real testing phase 2 (290 images, 25 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h3>6.6 · Choosing K diverse images</h3>
+    <div class="card"><p><b>Description:</b> Instead of random images, choose the K images that differ most from each other (distance between model embeddings), to test whether view diversity helps.</p></div>
+    <h4>a. Real testing phase 1 (232 images, 12 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h4>b. Real testing phase 2 (290 images, 25 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h3>6.7 · Model ensemble</h3>
+    <div class="card"><p><b>Description:</b> Fuse the predictions of the softThreshold_exp and softThreshold_power models on the same K images (exp is stronger at Top-10, power at Top-1, so they may complement each other).</p></div>
+    <h4>a. Real testing phase 1 (232 images, 12 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h4>b. Real testing phase 2 (290 images, 25 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h3>6.8 · Learned aggregation</h3>
+    <div class="card"><p><b>Description:</b> Train an additional attention layer that takes the K images together (multi-view batches of projections). Most expensive: needs new training runs.</p></div>
+    <h4>a. Real testing phase 1 (232 images, 12 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
+    <h4>b. Real testing phase 2 (290 images, 25 proteins)</h4>
+    <p class="note pending" style="padding:10px 0">Not run yet.</p>
 <!-- /ensK -->
   </main>
 
