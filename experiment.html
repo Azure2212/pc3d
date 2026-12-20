@@ -24,13 +24,13 @@
         Metric: one image at a time (no voting, h = 0), original images, Top-10.
         <b>Exact prediction</b>: the correct entry is among the top-10 candidates.
         <b>Sequence similarity</b>: at least one top-10 candidate shares ≥ 30 % sequence identity with the correct protein.</p>
-      <img class="xfig" style="max-width:100%" src="data/exp/fig/fig1_msat.png?v=3" alt="Fig. 1 MSAT framework">
+      <img class="xfig" style="max-width:100%" src="data/exp/fig/fig1_msat.png?v=4" alt="Fig. 1 MSAT framework">
       <p><b>Explain for each stage:</b></p>
       <ul>
         <li><b>a) Projection dataset from EMDB and PDB:</b> for every reference entry (e.g. 8EMS, 8DNM, …, 8EOJ) we take its 3D EMDB map and
           its 3D PDB model and project them into 2D images at random viewing directions. The projections of the map and of the model of the
           same entry form one class. These synthetic projections are the only training images; no experimental image is used.</li>
-        <li><b>b) The training procedure of MSAT:</b> each projection is augmented before it enters the network; the grain noise is taken
+        <li><b>b) Training augmentation:</b> each projection is augmented before it enters the network; the grain noise is taken
           from real EMPIAR class averages, so the clean projections look like experimental class averages. The model's prediction then goes to the
           loss in c), and the loss is optimised to update the model in d).</li>
         <li><b>c) Sequence-informed label smoothing (our loss):</b> chain sequences of all entries give a pairwise sequence-identity matrix. Entries with
