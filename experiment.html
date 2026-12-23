@@ -168,8 +168,8 @@
 
     <h4>2. Real testing phase 2 (290 images)</h4>
     <!-- p2thr -->
-    <p style="margin:6px 0">Sequence-identity threshold for the Seq. metric: <select id="p2thr" onchange="document.querySelectorAll('.p2t').forEach(function(d){d.style.display=(d.dataset.t==this.value)?'':'none'},this);document.getElementById('p2img').src='data/exp/fig/fig2c_478_t'+this.value+'.png?v=6'"><option value="20">20 %</option><option value="25">25 %</option><option value="30" selected>30 %</option><option value="35">35 %</option><option value="40">40 %</option><option value="45">45 %</option><option value="50">50 %</option><option value="55">55 %</option><option value="60">60 %</option><option value="65">65 %</option><option value="70">70 %</option><option value="75">75 %</option><option value="80">80 %</option></select></p>
-    <img id="p2img" class="xfig" src="data/exp/fig/fig2c_478_t30.png?v=6" alt="Fig. 2c library size, phase 2">
+    <p style="margin:6px 0">Sequence-identity threshold for the Seq. metric: <select id="p2thr" onchange="document.querySelectorAll('.p2t').forEach(function(d){d.style.display=(d.dataset.t==this.value)?'':'none'},this);document.getElementById('p2img').src='data/exp/fig/fig2c_478_t'+this.value+'.png?v=7'"><option value="20">20 %</option><option value="25">25 %</option><option value="30" selected>30 %</option><option value="35">35 %</option><option value="40">40 %</option><option value="45">45 %</option><option value="50">50 %</option><option value="55">55 %</option><option value="60">60 %</option><option value="65">65 %</option><option value="70">70 %</option><option value="75">75 %</option><option value="80">80 %</option></select></p>
+    <img id="p2img" class="xfig" src="data/exp/fig/fig2c_478_t30.png?v=7" alt="Fig. 2c library size, phase 2">
     <div class="p2t" data-t="20" style="display:none">
     <table class="xt" style="margin-top:10px"><thead><tr><th>Library (entries)</th><th>Metric</th><th>None</th><th>traditional</th>
       <th>threshold (ours)</th><th>softThreshold_exp (ours)</th><th>softThreshold_power (ours)</th></tr></thead><tbody>
@@ -341,8 +341,8 @@
     </div>
     <!-- /p2thr -->
     <p class="note">Cells = Top-10 (h = 0) on the 290 phase-2 images, exact as in 1; Seq. ≥ t % = some Top-10 entry shares ≥ t % sequence identity with the true entry, t chosen in the box above (20 – 80 %, default 30 %, the value used everywhere else); second line = on the 108 phase-2 images whose
-      protein is in all three libraries (the chart uses these 108). The 4,885 library does not contain 15 of the 25 phase-2 proteins (182 images),
-      so those images can never be an exact hit at 4,885 (30,663 and 66,522 contain all of them). 6WXB / 5VY5 images from EMD-8731 / EMD-7550 are
+      protein is in all three libraries. The chart uses all 290 images. The 4,885 library does not contain 15 of the 25 phase-2 proteins (182 images),
+      so those images can never be an exact hit at 4,885 (30,663 and 66,522 contain all of them); the 4,885 points of the chart are therefore low by construction. 6WXB / 5VY5 images from EMD-8731 / EMD-7550 are
       labelled by protein (no fitted model), so an exact hit needs that specific entry. Same models as in 1 (4,885 without low-pass augmentation;
       30,663 / 66,522 with it).</p>
     <!-- ensK -->
