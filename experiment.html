@@ -24,14 +24,14 @@
         Metric: one image at a time (no voting, h = 0), original images, Top-10.
         <b>Exact prediction</b>: the correct entry is among the top-10 candidates.
         <b>Sequence similarity</b>: at least one top-10 candidate shares ≥ 30 % sequence identity with the correct protein.</p>
-      <img class="xfig" style="max-width:100%" src="data/exp/fig/fig1_msat.png?v=18" alt="Fig. 1 MSAT framework">
+      <img class="xfig" style="max-width:100%" src="data/exp/fig/fig1_msat.png?v=19" alt="Fig. 1 MSAT framework">
       <p><b>Explain for each stage:</b> panels a–d are training, e–f are inference.</p>
       <ul>
         <li><b>a) Projection dataset from EMDB and PDB:</b> for every reference entry (e.g. 8EMS, 8DNM, …, 8EOJ) we take its 3D EMDB map
-          (UCSF ChimeraX render, author contour) and its 3D PDB model and project both into 2D images at 126 evenly spaced viewing directions
-          (7.5° sampling). The EMDB-map projections (blue row) and PDB-model projections (green row) of the same entry form one class.
-          These synthetic projections are the only training images; no experimental image is used.</li>
-        <li><b>b) Image augmentation for experimental variability:</b> each projection is augmented before it enters the network:
+          (top, UCSF ChimeraX render at the author contour) and its 3D PDB model (bottom) and project both into 2D images at 126 evenly spaced
+          viewing directions (7.5° sampling; orange arrows). The EMDB-map projections (blue frames) + the PDB-model projections (green frames)
+          of the same entry form one class. These synthetic projections are the only training images; no experimental image is used.</li>
+        <li><b>b) Image augmentation for experimental variability:</b> each projection (EMDB or PDB) is augmented before it enters the network:
           rotation (360° + flips), scaling (zoom in / out), background (pedestal level and real EMPIAR grain), resolution (low-pass 12 → 12–30 Å)
           and grain noise taken from real EMPIAR class averages, so the clean projections look like experimental class averages.</li>
         <li><b>c) Sequence-informed label smoothing (our loss):</b> chain sequences of all entries give a pairwise sequence-identity matrix. Entries with
