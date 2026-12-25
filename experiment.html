@@ -140,12 +140,13 @@
         <li>From 4,885 to 30,663 entries (same setting, both without low-pass augmentation), exact identification drops by
           10.4 points without label smoothing (196 → 172 of 232), 11.6 points with traditional label smoothing (214 → 187), but
           only 6.0 points with sequence-informed threshold label smoothing (220 → 206).</li>
-        <li>From 30,663 to 66,522 entries, soft sequence-informed label smoothing loses only 3.4 points (92.2 → 88.8 %),
-          against 7.8 points without label smoothing (72.4 → 64.7 %).</li>
+        <li>From 30,663 to 66,522 entries, softThreshold_exp (ours) stays the best: 205 of 232 (88.4 %) at 66,522, against
+          168 (72.4 %) with traditional label smoothing and 150 (64.7 %) without label smoothing. Its drop (6.5 points, 94.8 → 88.4 %)
+          is close to that of traditional smoothing (6.0 points) and smaller than without label smoothing (7.8 points).</li>
       </ul>
       <p>Sequence-informed label smoothing keeps MSAT more robust as the number of candidate identities grows.</p>
       <p class="note">4,885-entry models were trained without low-pass augmentation; 30,663 and 66,522 with it.
-        <span id="ls66note">softThreshold_power at 66,522 finished on OSC (early stop at epoch 71, best checkpoint epoch 60). softThreshold_exp at 66,522: rerun after the OSC node failure of 19/12; best checkpoint = epoch 60 (best validation Top-1, 0.658), no later epoch improved it.</span>
+        <span id="ls66note">softThreshold_power at 66,522 finished on OSC (early stop at epoch 71, best checkpoint epoch 60). softThreshold_exp at 66,522 finished on OSC (rerun after the node failure of 19/12; early stop at epoch 71, best checkpoint epoch 60, validation Top-1 0.658).</span>
         Because the 4,885 models have no low-pass augmentation, the exp / power lines rising from 4,885 to 30,663 in the chart
         reflect the added low-pass augmentation, not the larger library.</p>
     </div>
