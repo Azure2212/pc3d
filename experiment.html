@@ -48,6 +48,17 @@
       </ul>
     </div>
 
+    <h3>Fig. 2 · Benchmark on 12 proteins (draft v7, 2026-12-28)</h3>
+    <div class="card">
+      <img class="xfig" style="max-width:100%" src="data/exp/fig/fig2_benchmark12.png?v=1" alt="Fig. 2 benchmark on 12 proteins">
+      <p class="note">232 class averages of 12 proteins (Prof. Su laboratory), one image at a time (h = 0), Top-10.
+        <b>a</b>: SwinV2-B trained on a single source (5,013 PDB or 4,885 EMDB entries, seed 7, no label smoothing). EMDB uses the box256 crop;
+        its standard augmentation already includes zoom in/out. “–” = no checkpoint for that setting
+        (without zoom, EMDB-only training reached 24 % exact Top-10 on an earlier 193-image test set).
+        <b>b</b>: SwinV2-B trained on PDB + EMDB projections (30,663 entries), five label-smoothing variants.
+        <b>c</b>: same model, reference library 4,885 vs 30,663 entries (exact entry).</p>
+    </div>
+
     <h2>2. Test data</h2>
     <div class="card">
       <p>The test images come from two sources:</p>
