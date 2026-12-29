@@ -66,6 +66,43 @@
         of the PDB-only and EMDB-only models trained with the same final augmentation recipe.</p>
     </div>
 
+    <h3 id="why-mix">Why we mix PDB and EMDB projections (2026-12-29)</h3>
+    <div class="card">
+      <p>Each source misses something the real class averages contain, and the two sources fail on <i>different</i> proteins:</p>
+      <ul>
+        <li><b>PDB models are incomplete.</b> Density that is not modelled (flexible domains, ligands, unbuilt regions) is absent from PDB projections
+          but present in the real image, e.g. the side density of 8EM2 (figure above): PDB-only 0/18, EMDB-only 10/18.</li>
+        <li><b>EMDB maps carry map artefacts.</b> Masking/solvent halo and map noise appear in EMDB projections but not in the real class average,
+          e.g. the round halo of 8EMT: PDB-only 9/11, EMDB-only 4/11.</li>
+        <li><b>The failures are complementary.</b> PDB-only is better on 8DNS, 8EOJ, 8EMT; EMDB-only is better on 8ENE, 8EM2, 8EOR, 8DNP.
+          Taking the better of the two per image (oracle union) already gives 176/232.</li>
+        <li><b>Training on both beats either source and even the oracle union.</b> The mixed model reaches 196/232 and recovers proteins that
+          both single-source models miss (8DNO: 2 and 0 → 15/26; 8DNP: 0 and 3 → 12/12).</li>
+      </ul>
+      <table class="xt" style="margin-top:10px"><thead><tr><th>Protein</th><th>Images</th><th>PDB only<br>(5,013)</th><th>EMDB only<br>(4,885)</th>
+        <th>Oracle union<br>(PDB or EMDB)</th><th>PDB + EMDB mixed<br>(4,885)</th></tr></thead><tbody>
+      <tr><td class="l">8DNM · DPYSL2</td><td>53</td><td>46</td><td><b>48</b></td><td>48</td><td>47</td></tr>
+      <tr><td class="l">8EMS · Glycogen phosphorylase</td><td>29</td><td><b>29</b></td><td><b>29</b></td><td>29</td><td>28</td></tr>
+      <tr><td class="l">8DNO · ALDH1A1 (brain)</td><td>26</td><td>2</td><td>0</td><td>2</td><td><b>15</b></td></tr>
+      <tr><td class="l">8ENE · ALDH1A1 (liver)</td><td>20</td><td>6</td><td><b>19</b></td><td>19</td><td>16</td></tr>
+      <tr><td class="l">8EM2 · H6PD</td><td>18</td><td>0</td><td>10</td><td>10</td><td><b>11</b></td></tr>
+      <tr><td class="l">8DNS · GAPDH</td><td>17</td><td>9</td><td>5</td><td>12</td><td><b>13</b></td></tr>
+      <tr><td class="l">8EOJ · MTP</td><td>16</td><td>14</td><td>9</td><td>15</td><td><b>16</b></td></tr>
+      <tr><td class="l">8EOR · Carboxylesterase 1</td><td>15</td><td>9</td><td>13</td><td>13</td><td><b>15</b></td></tr>
+      <tr><td class="l">8DNP · Ferritin H</td><td>12</td><td>0</td><td>3</td><td>3</td><td><b>12</b></td></tr>
+      <tr><td class="l">8DNU · Glutamine synthetase</td><td>12</td><td>11</td><td>10</td><td>12</td><td><b>12</b></td></tr>
+      <tr><td class="l">8EMT · Aldehyde oxidase</td><td>11</td><td><b>9</b></td><td>4</td><td>10</td><td>8</td></tr>
+      <tr><td class="l">7UZM · Glutamate dehydrogenase</td><td>3</td><td><b>3</b></td><td><b>3</b></td><td>3</td><td><b>3</b></td></tr>
+      <tr><td class="l"><b>Total</b></td><td><b>232</b></td><td>138</td><td>153</td><td>176</td><td><b>196</b></td></tr>
+      </tbody></table>
+      <p class="note">Exact Top-10 per image, h = 0, 232 class averages of 12 proteins (Prof. Su laboratory). SwinV2-B, seed 7, no label smoothing.
+        PDB only = PDB projections, + zoom in/out + extended zoom-out + background + grain noise (5,013 entries).
+        EMDB only = EMDB-map projections (true-Å box256), same recipe (4,885 entries).
+        Mixed = PDB projections with the same recipe + EMDB projections with zoom in/out + grain noise (#107g), 50/50 per class, 4,885 entries.
+        Oracle union = an image counts if either single-source model gets it. Bold = best of PDB only / EMDB only / mixed.
+        Caveat: the PDB-only model has a slightly larger class set (5,013 vs 4,885), and the EMDB half of the mixed model uses the #107g recipe, not the final one.</p>
+    </div>
+
     <h2>2. Test data</h2>
     <div class="card">
       <p>The test images come from two sources:</p>
