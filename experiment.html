@@ -57,12 +57,15 @@
         <b>c</b>: same model, reference library 4,885 vs 30,663 entries (exact entry).</p>
     </div>
 
-    <h3>PDB vs EMDB vs real class average (draft v1, 2026-12-29)</h3>
+    <h3>PDB vs EMDB vs real class average (draft v2, 2026-12-29)</h3>
     <div class="card">
-      <img class="xfig" style="max-width:640px" src="data/exp/fig/fig_pdb_emdb_real.png?v=1" alt="PDB vs EMDB vs real">
+      <img class="xfig" style="max-width:640px" src="data/exp/fig/fig_pdb_emdb_real.png?v=2" alt="PDB vs EMDB vs real">
       <p class="note"><b>8EM2</b>: the side density next to the elongated body is present in the EMDB map and in the real class average but
-        absent from the PDB model. <b>8EMT</b>: the EMDB-map projection carries a large round halo that the real class average does not have.
-        Projection view = best match to the real image (same view and in-plane rotation for PDB and EMDB). Counts: exact Top-10 per image (h = 0)
+        absent from the PDB model. <b>8DNS</b>: the EMDB map is cut by a tight box whose square edge shows around the particle, and the map
+        carries fine high-resolution texture; the real class average is smoother and closer to the PDB projection (best match to the real image:
+        PDB 0.956 vs EMDB 0.864 median normalised cross-correlation, PDB higher on 17/17 images). <b>8EMT</b>: the EMDB-map projection carries a large round halo that the real class average does not have.
+        Projection view = best match to the real image (same view and in-plane rotation for PDB and EMDB; for 8DNS the PDB model and the EMDB map are in different frames, so the PDB column
+        shows the PDB view that best matches the real image). Counts: exact Top-10 per image (h = 0)
         of the PDB-only and EMDB-only models trained with the same final augmentation recipe.</p>
     </div>
 
@@ -73,7 +76,8 @@
         <li><b>PDB models are incomplete.</b> Density that is not modelled (flexible domains, ligands, unbuilt regions) is absent from PDB projections
           but present in the real image, e.g. the side density of 8EM2 (figure above): PDB-only 0/18, EMDB-only 10/18.</li>
         <li><b>EMDB maps carry map artefacts.</b> Masking/solvent halo and map noise appear in EMDB projections but not in the real class average,
-          e.g. the round halo of 8EMT: PDB-only 9/11, EMDB-only 4/11.</li>
+          e.g. the round halo of 8EMT (PDB-only 9/11, EMDB-only 4/11) and the square box edge and sharp map texture of 8DNS
+          (PDB-only 9/17, EMDB-only 5/17).</li>
         <li><b>The failures are complementary.</b> PDB-only is better on 8DNS, 8EOJ, 8EMT; EMDB-only is better on 8ENE, 8EM2, 8EOR, 8DNP.
           Taking the better of the two per image (oracle union) already gives 176/232.</li>
         <li><b>Training on both beats either source and even the oracle union.</b> The mixed model reaches 196/232 and recovers proteins that
