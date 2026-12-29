@@ -98,7 +98,7 @@
       <p class="note">Exact Top-10 per image, h = 0, 232 class averages of 12 proteins (Prof. Su laboratory). SwinV2-B, seed 7, no label smoothing.
         PDB only = PDB projections, + zoom in/out + extended zoom-out + background + grain noise (5,013 entries).
         EMDB only = EMDB-map projections (true-Å box256), same recipe (4,885 entries).
-        Mixed = PDB projections with the same recipe + EMDB projections with zoom in/out + grain noise (#107g), 50/50 per class, 4,885 entries.
+        Mixed = PDB projections with the same recipe + EMDB projections with zoom in/out + grain noise (#107g); each training frame is drawn from PDB or EMDB with probability 0.5, redrawn every epoch; 4,885 entries.
         Oracle union = an image counts if either single-source model gets it. Bold = best of PDB only / EMDB only / mixed.
         Caveat: the PDB-only model has a slightly larger class set (5,013 vs 4,885), and the EMDB half of the mixed model uses the #107g recipe, not the final one.</p>
     </div>
